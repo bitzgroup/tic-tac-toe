@@ -692,6 +692,18 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       Since Apple's `copy()` can't copy a game's own entities, the port records this as a
       deviation rather than adding `copy()`. The iOS app copies no entities.
 
+- [x] `bitzgroup/SpriteKit`'s `dragField` (P7). Recorded on iOS/tvOS (`SKFieldParityTests`), frame
+      by frame against a model of Apple's drag:
+      - The drag is a force of `strength` newtons per (meter per second) squared against the
+        body's whole velocity, so it grows with the square of the speed and slows a lighter body
+        more.
+      - It weakens with `falloff` like the gravity fields.
+      - It's integrated explicitly every 1/120 s. That's why a strong drag overshoots: it reverses
+        the body faster each substep until the body reaches the 36000 points/s speed cap.
+
+      The port's drag was a plain `−strength × velocity` acceleration that ignored mass and
+      `falloff`. It now does the same as Apple for physics bodies. Neither app uses fields.
+
 ## Explicitly out of scope
 
 - Persistence (win/loss record across app launches), accounts, networking/multiplayer — see
