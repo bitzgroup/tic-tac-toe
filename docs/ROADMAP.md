@@ -730,6 +730,24 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       The port applied the node's full current scale and took a circle's radius from its x
       scale; it now does the same as Apple. Neither app scales a physics body.
 
+- [x] `bitzgroup/SpriteKit`'s blend modes and tint on partially transparent textures (R3).
+      Recorded on iOS/tvOS (`SKSpriteBlendParityTests`) by reading back sprites composited over
+      opaque and half-transparent backgrounds:
+      - Apple composites premultiplied colors. With S the sprite's premultiplied color and D
+        what's beneath it, each blend mode is one fixed blend: `alpha` S + D·(1 − Sa), `add`
+        S + D, `subtract` D − S·Sa, `multiply` S·D, `multiplyX2` 2·S·D, `screen` S + D·(1 − S),
+        `replace` S and `multiplyAlpha` S·D + D·(1 − Sa).
+      - A tint multiplies each texel's unpremultiplied color and alpha by
+        `mix(1, color, colorBlendFactor)`, translucent texels included.
+
+      Measured on an Android emulator, the port drew a texture's translucent pixels at half
+      their brightness (its textures were premultiplied but blended as if they weren't), handled a
+      translucent node differently from Apple in `multiply`/`screen`/`replace`/`subtract`, and had
+      no `multiplyX2`/`multiplyAlpha`. Its renderer now works in premultiplied color with Apple's
+      blends, and the same emulator measurement matches Apple's values. Neither app sets a blend
+      mode; the fix also brightens the Android app's anti-aliased label edges, which are
+      translucent texels.
+
 ## Explicitly out of scope
 
 - Persistence (win/loss record across app launches), accounts, networking/multiplayer — see
