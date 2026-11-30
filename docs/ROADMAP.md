@@ -681,6 +681,42 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       `GKNoise` doesn't have, so the port always gives the default gray. It's built on
       `bitzgroup/SpriteKit`'s public `SKTexture(bitmap)`, so SpriteKit needed no change. Neither app
       uses noise.
+- [x] `GKEntity`/`GKComponent` `copy()` (`bitzgroup/GameplayKit`'s G9), recorded on iOS/tvOS
+      (`GKEntityCopyParityTests`) to decide whether the port should add it:
+      - An entity holding a component the game defines, or an entity subclass the game defines,
+        copies to `nil`, which crashes a Swift caller.
+      - An entity made only of framework classes copies as if archived: a `GKSKNodeComponent`'s
+        node is duplicated, but an agent loses its position and speeds.
+      - A component copied alone is a new, unattached instance with none of the original's state.
+
+      Since Apple's `copy()` can't copy a game's own entities, the port records this as a
+      deviation rather than adding `copy()`. The iOS app copies no entities.
+
+- [x] `bitzgroup/SpriteKit`'s `dragField` (P7). Recorded on iOS/tvOS (`SKFieldParityTests`), frame
+      by frame against a model of Apple's drag:
+      - The drag is a force of `strength` newtons per (meter per second) squared against the
+        body's whole velocity, so it grows with the square of the speed and slows a lighter body
+        more.
+      - It weakens with `falloff` like the gravity fields.
+      - It's integrated explicitly every 1/120 s. That's why a strong drag overshoots: it reverses
+        the body faster each substep until the body reaches the 36000 points/s speed cap.
+
+      The port's drag was a plain `−strength × velocity` acceleration that ignored mass and
+      `falloff`. It now does the same as Apple for physics bodies. Neither app uses fields.
+
+- [x] `bitzgroup/SpriteKit`'s automapping rule choice (M2), recorded on iOS/tvOS
+      (`SKTileAutomapParityTests`) by naming each rule's definition and reading back what every
+      cell got:
+      - With a rule for every mask, a tile takes the rule for its four edge neighbors; diagonal
+        neighbors never count.
+      - With an Xcode adjacency group's 13 rules, placing one tile also paints its eight neighbors
+        with the edge rules around it.
+      - Placing the group on a cell that already holds it changes nothing, so a block placed tile
+        by tile comes out uneven.
+      - A tile no rule fits keeps its group but gets no definition.
+
+      Since this undocumented brush depends on the order tiles are placed in, the port keeps its
+      closest-mask matching and records the difference. Neither app uses tile maps.
 
 - [x] `bitzgroup/SpriteKit`'s physics bodies under scale (P8). Recorded on iOS/tvOS
       (`SKPhysicsScaleParityTests`) with `body(at:)` queries and contacts, which agree:
