@@ -5,6 +5,7 @@ import XCTest
 /// bitzgroup/SpriteKit (PARITY_GAP_PLAN.md P6) mirrors them. A gravity field accelerates at
 /// `strength` meters per second squared (150 points per second squared) divided by the distance
 /// from the field node in meters, never less than `minimumRadius` (in points), raised to `falloff`.
+/// A drag field (PARITY_GAP_PLAN.md P7) is a force that grows with the square of the speed.
 final class SKFieldParityTests: XCTestCase {
     /// Records, after each frame's physics, the tracked body's x velocity and a reference body's
     /// y velocity.
@@ -53,7 +54,8 @@ final class SKFieldParityTests: XCTestCase {
         under field: SKFieldNode,
         at distance: CGFloat,
         radius: CGFloat = 2,
-        initialVelocity: CGVector = .zero
+        initialVelocity: CGVector = .zero,
+        affectedByGravity: Bool = true
     ) -> [(vx: CGFloat, referenceVy: CGFloat)] {
         field.position = CGPoint(x: 0, y: 200)
         scene.addChild(field)
@@ -69,6 +71,7 @@ final class SKFieldParityTests: XCTestCase {
         }
         let body = freeBody(at: CGPoint(x: distance, y: 200))
         body.velocity = initialVelocity
+        body.affectedByGravity = affectedByGravity
         let reference = freeBody(at: CGPoint(x: -500, y: 200))
         reference.fieldBitMask = 0
         scene.samples = []
@@ -163,17 +166,78 @@ final class SKFieldParityTests: XCTestCase {
         XCTAssertEqual(acceleration(of: fallingOff, at: 300), 37.5, accuracy: 0.3)
     }
 
-    /// Not mirrored (PARITY_GAP_PLAN.md P7): a drag field slows a body non-linearly, and from a
-    /// strength of about 0.1 drives it to the 36000 points/s speed cap instead of stopping it.
-    func testDragFieldsDontSimplySlowBodiesDown() {
-        let weak = SKFieldNode.dragField()
-        weak.strength = 0.01
-        let slowed = samples(under: weak, at: 30, initialVelocity: CGVector(dx: 300, dy: 0)).map(\.vx)
-        XCTAssertLessThan(slowed[1], 200)
-        XCTAssertGreaterThan(slowed[1], 50)
-        let strong = SKFieldNode.dragField()
-        strong.strength = 0.1
-        let capped = samples(under: strong, at: 30, initialVelocity: CGVector(dx: 300, dy: 0)).map(\.vx)
-        XCTAssertEqual(capped[2], 36000, accuracy: 10)
+    /// The tracked body's velocity after each frame under a drag [field], with the body out of
+    /// the world's gravity, next to what Apple's drag model predicts for the same substeps: a
+    /// force of `strength` newtons per (m/s)² against the whole velocity, divided by the mass
+    /// and by the distance in meters raised to `falloff`, integrated explicitly every 1/120 s
+    /// (the body moves after its velocity changes). Each frame's substep count is read from the
+    /// reference body, whose velocity changes by 12.25 points/s per substep under gravity.
+    private func dragSamples(
+        _ field: SKFieldNode,
+        at distance: CGFloat = 30,
+        radius: CGFloat = 2,
+        velocity: CGVector
+    ) -> [(observed: CGFloat, predicted: CGFloat)] {
+        let samples = samples(
+            under: field, at: distance, radius: radius, initialVelocity: velocity, affectedByGravity: false
+        )
+        let mass = CGFloat.pi * pow(radius / 150, 2)
+        var v = (x: velocity.dx / 150, y: velocity.dy / 150)
+        var meters = distance / 150
+        var lastReference: CGFloat = 0
+        return samples.map { sample in
+            let substeps = Int(((lastReference - sample.referenceVy) / 12.25).rounded())
+            lastReference = sample.referenceVy
+            for _ in 0..<substeps {
+                let k = CGFloat(field.strength) / pow(meters, CGFloat(field.falloff))
+                let factor = -k * hypot(v.x, v.y) / mass / 120
+                v = (v.x + v.x * factor, v.y + v.y * factor)
+                meters += v.x / 120
+            }
+            return (sample.vx, min(v.x * 150, 36000))
+        }
+    }
+
+    private func assertFollowsTheModel(
+        _ samples: [(observed: CGFloat, predicted: CGFloat)],
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertGreaterThan(samples.count, 2, file: file, line: line)
+        for sample in samples {
+            XCTAssertEqual(sample.observed, sample.predicted, accuracy: 0.5, file: file, line: line)
+        }
+    }
+
+    private func drag(_ strength: Float) -> SKFieldNode {
+        let field = SKFieldNode.dragField()
+        field.strength = strength
+        return field
+    }
+
+    func testDragPushesWithTheSquareOfTheSpeedAndSlowsALighterBodyMore() {
+        assertFollowsTheModel(dragSamples(drag(0.003), velocity: CGVector(dx: 300, dy: 0)))
+        assertFollowsTheModel(dragSamples(drag(0.01), velocity: CGVector(dx: 600, dy: 0)))
+        assertFollowsTheModel(dragSamples(drag(0.01), radius: 10, velocity: CGVector(dx: 300, dy: 0)))
+    }
+
+    func testDragPushesAgainstTheWholeVelocity() {
+        assertFollowsTheModel(dragSamples(drag(0.003), velocity: CGVector(dx: 300, dy: 300)))
+    }
+
+    func testDragWeakensWithFalloff() {
+        let field = drag(0.003)
+        field.falloff = 2
+        assertFollowsTheModel(dragSamples(field, at: 300, velocity: CGVector(dx: 300, dy: 0)))
+    }
+
+    /// Integrated explicitly, a strong drag overshoots: the body reverses faster each substep
+    /// until it reaches the 36000 points/s speed cap.
+    func testTooStrongADragOvershootsToTheSpeedCap() {
+        let overshooting = dragSamples(drag(0.05), velocity: CGVector(dx: 300, dy: 0))
+        XCTAssertLessThan(overshooting[0].observed, 0)
+        assertFollowsTheModel(overshooting)
+        let capped = dragSamples(drag(0.1), velocity: CGVector(dx: 300, dy: 0))
+        XCTAssertEqual(capped[2].observed, 36000, accuracy: 10)
     }
 }
