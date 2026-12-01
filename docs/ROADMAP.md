@@ -748,6 +748,22 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       mode; the fix also brightens the Android app's anti-aliased label edges, which are
       translucent texels.
 
+- [x] `bitzgroup/SpriteKit`'s `SKView.texture(from:)`/`texture(from:crop:)` (V6), the first use
+      of an offscreen framebuffer (R1). Recorded on iOS/tvOS (`SKViewTextureParityTests`) by
+      reading back the textures:
+      - A texture covers the node's accumulated frame wherever the node is, with the node's own
+        scale, rotation and alpha but not its ancestors'.
+      - A crop rect is in the node's parent's space, and the part the node doesn't cover is
+        transparent.
+      - A hidden node gives a transparent texture, a node with nothing to cover gives `nil`, and
+        a scene covers its whole size over its background color.
+      - A parentless node's frame applies its own position, rotation and scale. The port's hadn't;
+        that's fixed too.
+
+      The port draws the subtree into an offscreen framebuffer and reads it back, one texel per
+      unit, on the render thread only. Checked on an Android emulator with a test scene. Neither
+      app renders to textures.
+
 ## Explicitly out of scope
 
 - Persistence (win/loss record across app launches), accounts, networking/multiplayer — see
