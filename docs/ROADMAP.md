@@ -764,6 +764,25 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       unit, on the render thread only. Checked on an Android emulator with a test scene. Neither
       app renders to textures.
 
+- [x] `bitzgroup/SpriteKit`'s `SKCropNode` masks per pixel (R2), on the offscreen framebuffer.
+      Recorded on iOS/tvOS (`SKCropNodeParityTests`) by reading back the scene:
+      - A sprite covers the mask wholly wherever its alpha reaches 0.05; a shape covers it by its
+        alpha. The mask's color doesn't matter.
+      - The mask is placed by its own transform in the crop node's space, wherever it is in the
+        tree, with its own alpha but not its ancestors'. A mask that's also a child is drawn as
+        content too.
+      - Without a mask nothing is cropped; a hidden or empty mask hides everything.
+      - The children draw at the crop node's place in the order and blend with what's beneath
+        them; the crop node's own alpha doesn't apply to them, though `0` hides them.
+      - Hit-testing ignores the crop, as the port's already did.
+
+      The port draws the mask's coverage into a framebuffer the size of the one being drawn into
+      and multiplies the children's colors by it. Recording also turned up port bugs, fixed too:
+      without a mask the children were hidden, a mask that was also a child wasn't drawn, and the
+      children were sorted among the crop node's siblings and took its alpha. Checked on an
+      Android emulator with a test scene reading back the same pixels. Neither app uses crop
+      nodes.
+
 ## Explicitly out of scope
 
 - Persistence (win/loss record across app launches), accounts, networking/multiplayer — see
