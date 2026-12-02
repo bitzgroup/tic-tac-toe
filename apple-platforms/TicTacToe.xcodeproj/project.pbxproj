@@ -42,6 +42,7 @@
 		4D17A197966EED4E2545414E /* SKPhysicsQueryParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A372102F1BC050CE1277814B /* SKPhysicsQueryParityTests.swift */; };
 		4D77777CB94DFF8E66A81CE2 /* SKSpriteBlendParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDB942AA3A6D9CAD1E509816 /* SKSpriteBlendParityTests.swift */; };
 		573B8EBC6F253A00C00548B8 /* TicTacToePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D80E2AEDEC022CD3F469426 /* TicTacToePlayer.swift */; };
+		58C920EB13F6790C7EC6E717 /* SKCropNodeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */; };
 		5B26A235591B6BCCD046D488 /* GKSKBridgeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A4B1C7A4B69CC1526BC78D /* GKSKBridgeParityTests.swift */; };
 		5DA956EA9895B51B86154D77 /* HumanTurnState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF4A1F1B90B88970C6463DF /* HumanTurnState.swift */; };
 		5FC0C6D8E22118E4F04CE54D /* AITurnState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69653BC11D1FDB79827C605 /* AITurnState.swift */; };
@@ -132,6 +133,7 @@
 		03B22FF31CE48E6C457E66DD /* win.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = win.mp3; sourceTree = "<group>"; };
 		0A1810662CBE38FBA1CAFACC /* SpriteKitParityTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SpriteKitParityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0BC785539EC81A81FF32BF9A /* SKPhysicsScaleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsScaleParityTests.swift; sourceTree = "<group>"; };
+		0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKCropNodeParityTests.swift; sourceTree = "<group>"; };
 		0D80E2AEDEC022CD3F469426 /* TicTacToePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToePlayer.swift; sourceTree = "<group>"; };
 		10E0859E5DA7E389123B0A1A /* TicTacToeGameModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeGameModelTests.swift; sourceTree = "<group>"; };
 		1194ABAC7B6186D70E42B81E /* SKShapeNodeStyleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKShapeNodeStyleParityTests.swift; sourceTree = "<group>"; };
@@ -369,6 +371,7 @@
 				6996D7438D8D25873B1F3208 /* SKActionTimingParityTests.swift */,
 				E0FF115C36BCAD16BBB83B7B /* SKCameraParityTests.swift */,
 				1C8A3531C9A3FCEAF25CE664 /* SKConstraintParityTests.swift */,
+				0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */,
 				A8245CB467238F0A0577D0A5 /* SKEmitterParityTests.swift */,
 				459ED7A88F8E1DA4F59376C7 /* SKFieldParityTests.swift */,
 				9B5C464783B478FEE5F480C5 /* SKKeyframeSequenceParityTests.swift */,
@@ -673,6 +676,7 @@
 				20A0DE627A177618863F3DF8 /* SKActionTimingParityTests.swift in Sources */,
 				1DECFDE4ED09A902FAA63F10 /* SKCameraParityTests.swift in Sources */,
 				D96C325C44B81D90CE785325 /* SKConstraintParityTests.swift in Sources */,
+				58C920EB13F6790C7EC6E717 /* SKCropNodeParityTests.swift in Sources */,
 				060E257BF909425AAC79F23B /* SKEmitterParityTests.swift in Sources */,
 				897D79483E09D8559EA4FAEE /* SKFieldParityTests.swift in Sources */,
 				C173DCCDCA34C590FA59AB6D /* SKKeyframeSequenceParityTests.swift in Sources */,
