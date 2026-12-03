@@ -1,7 +1,7 @@
 import SpriteKit
 import XCTest
 
-/// Records Apple's `SKShapeNode` `isAntialiased` (and the antialiased outline's edge profile),
+/// Records Apple's `SKShapeNode` `isAntialiased` (and the antialiased outline's edge profile), `glowWidth`,
 /// `blendMode`, `lineLength` and the stroke's share of `frame`, which bitzgroup/SpriteKit mirrors. Pixel tests render with `SKView.texture(from:)`
 /// and read back premultiplied RGBA (0–255).
 final class SKShapeNodeStyleParityTests: XCTestCase {
@@ -242,5 +242,117 @@ final class SKShapeNodeStyleParityTests: XCTestCase {
         _ = view.texture(from: shape)
         XCTAssertEqual(shape.lineLength, 0)
         XCTAssertEqual(SKShapeNode(circleOfRadius: 10).lineLength, 0)
+    }
+    /// A white outline's alpha down the middle column, from the top to the center, as the green
+    /// channel (so a red fill under it reads as clear): the fade outside its top edge, the opaque
+    /// line, then the fade inside it (none for a line).
+    private func topEdge(_ node: SKNode) -> (outside: [Int], inside: [Int]) {
+        let (p, width, height) = pixels(framed(node))
+        let column = (0..<(height / 2)).map { Int(p[($0 * width + width / 2) * 4 + 1]) }
+        let start = column.firstIndex { $0 > 0 }!
+        let opaque = column[start...].firstIndex(of: 255)!
+        // A line, rather than a closed outline, is still opaque at the center.
+        let clearInside = column[opaque...].firstIndex { $0 < 255 } ?? column.count
+        let end = column[clearInside...].firstIndex(of: 0) ?? column.count
+        return (Array(column[start..<opaque]), Array(column[clearInside..<end]))
+    }
+
+    /// The number of pixels a fade of `points` plus the 1.7-pixel antialiasing fade covers.
+    private func fadePixels(_ points: CGFloat) -> ClosedRange<Int> {
+        let pixels = 1.7 + points * view.contentScaleFactor
+        return Int(pixels.rounded(.down)) - 1...Int(pixels.rounded(.up))
+    }
+
+    private func line(lineWidth: CGFloat = 4, glowWidth: CGFloat) -> SKShapeNode {
+        let line = horizontalLine(halfLength: 30, lineWidth: lineWidth)
+        line.glowWidth = glowWidth
+        return line
+    }
+
+    /// The glow is the outline's antialiasing fade, linear, stretched `glowWidth` further out on
+    /// each side: still opaque 1.12 pixels inside the edge, clear 0.58 pixels plus `glowWidth`
+    /// outside it, in the stroke color.
+    func testAGlowStretchesTheAntialiasingFadeOutByItsWidth() {
+        for glowWidth in [CGFloat(1), 2, 5, 10] {
+            let (p, width, height) = pixels(framed(line(glowWidth: glowWidth)))
+            let column = (0..<height).map { Int(p[($0 * width + width / 2) * 4 + 3]) }.filter { $0 > 0 }
+            let fade = Array(column.prefix { $0 < 255 })
+            XCTAssertTrue(fadePixels(glowWidth).contains(fade.count), "glow \(glowWidth): \(fade)")
+            XCTAssertEqual(Array(column.reversed().prefix { $0 < 255 }), fade)
+            // Linear: even steps.
+            let steps = zip(fade.dropFirst(), fade).map { $0 - $1 }.dropFirst().dropLast()
+            XCTAssertLessThanOrEqual(steps.max()! - steps.min()!, 2, "glow \(glowWidth): \(fade)")
+            // The line's own opaque core is unchanged: 4 points less 1.12 pixels a side.
+            let opaque = column.filter { $0 == 255 }.count
+            XCTAssertEqual(opaque, Int(4 * view.contentScaleFactor) - 2)
+        }
+        let red = line(glowWidth: 5)
+        red.strokeColor = .red
+        let (p, width, height) = pixels(framed(red))
+        for row in 0..<height {
+            let i = (row * width + width / 2) * 4
+            XCTAssertEqual([p[i + 1], p[i + 2]], [0, 0])
+            XCTAssertEqual(p[i], p[i + 3])
+        }
+    }
+
+    /// Like the antialiasing fade, the glow is sized in the node's own units: a node scaled by 3
+    /// glows 3 times as far.
+    func testTheGlowScalesWithTheNode() {
+        let scaled = line(lineWidth: 2, glowWidth: 2)
+        scaled.setScale(3)
+        let fade = topEdge(scaled).outside
+        let pixels = (1.7 + 2 * view.contentScaleFactor) * 3
+        XCTAssertTrue(abs(CGFloat(fade.count) - pixels) <= 1.5, "\(fade)")
+    }
+
+    /// Without antialiasing there's no glow, drawn or in the frame.
+    func testAHardEdgedOutlineHasNoGlow() {
+        let hard = line(glowWidth: 5)
+        hard.isAntialiased = false
+        let (p, width, height) = pixels(framed(hard))
+        let column = (0..<height).map { Int(p[($0 * width + width / 2) * 4 + 3]) }.filter { $0 > 0 }
+        XCTAssertEqual(column, Array(repeating: 255, count: Int(4 * view.contentScaleFactor)))
+        XCTAssertEqual(hard.frame, CGRect(x: -30, y: -2, width: 60, height: 4))
+        XCTAssertEqual(line(glowWidth: 5).frame.height, 4 + 10 + 1.7, accuracy: 0.001)
+    }
+
+    /// The glow covers the fill inside a closed outline. Where a fringe meets a turn, its clear
+    /// edge is the fade's width beyond the core's corner along the bisector, not a miter's reach:
+    /// inside a square's corner the fade is √2 times steeper than outside, all along the edge;
+    /// around a circle, where the turns are slight, it's the same on both sides.
+    func testTheGlowIsSteeperInsideASquaresCorners() {
+        for fill in [UIColor.clear, .red] {
+            let square = SKShapeNode(rectOf: CGSize(width: 60, height: 60))
+            square.lineWidth = 2
+            square.glowWidth = 10
+            square.fillColor = fill
+            let (outside, inside) = topEdge(square)
+            XCTAssertTrue(fadePixels(10).contains(outside.count), "\(outside)")
+            XCTAssertEqual(Double(inside.count), Double(outside.count) / 2.squareRoot(), accuracy: 1.5)
+        }
+        let circle = SKShapeNode(circleOfRadius: 30)
+        circle.lineWidth = 4
+        circle.glowWidth = 5
+        let (outside, inside) = topEdge(circle)
+        XCTAssertTrue(fadePixels(5).contains(outside.count), "\(outside)")
+        XCTAssertEqual(inside.count, outside.count, accuracy: 1)
+    }
+
+    /// Butt and square ends stop sharply, glow or not — a square end half the core's width past
+    /// the endpoint; a round end fades around its outline, glow included.
+    func testOnlyRoundEndsFade() {
+        func middleRow(_ cap: CGLineCap, _ glowWidth: CGFloat) -> [Int] {
+            let shape = line(glowWidth: glowWidth)
+            shape.lineCap = cap
+            let (p, width, height) = pixels(framed(shape))
+            let row = (0..<width).map { Int(p[((height / 2) * width + $0) * 4 + 3]) }
+            return Array(row.drop { $0 == 0 }.prefix { $0 < 255 })
+        }
+        for glowWidth in [CGFloat(0), 5] {
+            XCTAssertEqual(middleRow(.butt, glowWidth), [])
+            XCTAssertEqual(middleRow(.square, glowWidth), [])
+        }
+        XCTAssertTrue(fadePixels(5).contains(middleRow(.round, 5).count), "\(middleRow(.round, 5))")
     }
 }
