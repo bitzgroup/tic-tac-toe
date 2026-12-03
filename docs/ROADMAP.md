@@ -804,6 +804,30 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       path distances and attribute values as vertex attributes. Checked on an Android emulator
       with a test scene reading back the same pixels. Neither app uses shaders.
 
+- [x] `bitzgroup/SpriteKit` draws an `SKEffectNode`'s children as one image, as Apple does (R1).
+      Recorded on iOS/tvOS (`SKEffectNodeParityTests`) by reading back the scene:
+      - With `shouldEnableEffects` set, the children are drawn into a transparent image and blend
+        among themselves there. The image is drawn with the node's alpha, `blendMode` and
+        `shader`, so a translucent effect node shows overlapping children as one layer. The
+        children sort among themselves, at the node's place in the order.
+      - A shader's `v_tex_coord` runs across the node's accumulated frame. That frame includes
+        hidden children and reaches past the scene. `u_texture` is the image and `v_color_mix` is
+        white at the node's alpha. A node whose frame has no area draws nothing.
+      - With `shouldEnableEffects` cleared, the node is a plain node: its `blendMode` and `shader`
+        don't apply. `shouldRasterize` changes nothing visible, since the image is drawn again
+        whenever a child changes.
+      - A scene is an effect node with `shouldEnableEffects` off by default. With it on, the
+        scene's image covers its size, starts from its background and is drawn over that
+        background. Its alpha, `blendMode` and `shader` apply to the image.
+      - `calculateAccumulatedFrame` leaves out frames without an area, such as a plain node's own
+        position.
+
+      The port gives each effect node one render command carrying a group of its children's
+      commands, drawn first into an offscreen framebuffer at the size the node is drawn. It makes
+      `SKScene` an `SKEffectNode`, and fixes the accumulated frame to leave out frames without an
+      area. Checked on an Android emulator with a test scene reading back the same pixels. Neither
+      app uses effect nodes.
+
 ## Explicitly out of scope
 
 - Persistence (win/loss record across app launches), accounts, networking/multiplayer — see
