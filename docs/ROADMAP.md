@@ -827,6 +827,25 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       `SKScene` an `SKEffectNode`, and fixes the accumulated frame to leave out frames without an
       area. Checked on an Android emulator with a test scene reading back the same pixels. Neither
       app uses effect nodes.
+- [x] `bitzgroup/SpriteKit` composites transitions from images of the two scenes, as Apple does
+      (R1, X2). Recorded on iOS/tvOS (`SKTransitionParityUITests`) from screenshots of a view
+      paused part-way through, which the host's `-pauseAt` now allows:
+      - Every effect is timed by `3t² − 2t³` except `doorway`'s doors.
+      - `crossFade` fades the outgoing scene out over black as the incoming scene fades in over
+        it. `fade` goes through its color.
+      - `moveIn` comes in from the side its direction names. `push` and `reveal` move the outgoing
+        scene towards it.
+      - The flips turn the scene over in perspective, moving it back as they turn, with the
+        incoming scene on the back. `doorway`'s doors swing away linearly by 0.75π in
+        perspective, darkening as they turn. Both are fits to the recorded frames, within 0.03.
+      - Pausing the view holds a transition where it is.
+
+      The port draws each scene into a view-sized offscreen framebuffer and draws those images
+      through a projective transform in the view's normalized coordinates. Recording it fixed
+      `fade` ignoring its color, `moveIn` coming in from the opposite side, and a paused view
+      letting its transition run on. Checked on an Android emulator by replaying the probes'
+      checks on screenshots of a paused test scene, and the Android app's crossFade from menu to
+      game still plays.
 
 ## Explicitly out of scope
 

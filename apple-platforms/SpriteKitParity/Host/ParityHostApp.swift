@@ -185,6 +185,9 @@ final class ProbeViewController: UIViewController {
     private var incoming: ProbeScene?
     private var transitionStart: Date?
 
+    /// How far into the transition `-pauseAt` paused the view.
+    private var pausedMs: Int?
+
     private func argument(_ name: String) -> String? {
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "-\(name)"), index + 1 < arguments.count else { return nil }
@@ -200,10 +203,14 @@ final class ProbeViewController: UIViewController {
 
     /// Presents an outgoing scene of four colored quadrants (red bottom left, green bottom right,
     /// magenta top left, yellow top right), then after a second transitions to a blue incoming
-    /// scene with a cyan 100-point square in its middle. `-transition <name>` picks the effect,
-    /// `-duration <seconds>` its length (default 8), and `-pausesIncoming`/`-pausesOutgoing
-    /// true|false` override the transition's defaults.
+    /// scene with a cyan 100-point square in its middle. `-transition <name>` picks the effect
+    /// (`-direction up|down|left|right` for the sliding ones), `-duration <seconds>` its length
+    /// (default 8), and `-pausesIncoming`/`-pausesOutgoing true|false` override the transition's
+    /// defaults. `-pauseAt <seconds>` pauses the view that long into the transition, freezing it
+    /// on screen, and reports when in `pausedMs`.
     private func startTransitionScenario() {
+        // The state stays readable to UI tests without covering the screen they read.
+        label.textColor = .clear
         child.removeFromParent()
         scene.backgroundColor = .black
         scene.addChild(quadrant(.red, 0, 0))
@@ -220,8 +227,22 @@ final class ProbeViewController: UIViewController {
         incoming = next
 
         let duration = argument("duration").flatMap(Double.init) ?? 8
+        let direction: SKTransitionDirection
+        switch argument("direction") ?? "" {
+        case "left": direction = .left
+        case "up": direction = .up
+        case "down": direction = .down
+        default: direction = .right
+        }
         let transition: SKTransition
         switch argument("transition") ?? "" {
+        case "fade": transition = .fade(withDuration: duration)
+        case "fadeWhite": transition = .fade(with: .white, duration: duration)
+        case "moveIn": transition = .moveIn(with: direction, duration: duration)
+        case "push": transition = .push(with: direction, duration: duration)
+        case "reveal": transition = .reveal(with: direction, duration: duration)
+        case "flipHorizontal": transition = .flipHorizontal(withDuration: duration)
+        case "flipVertical": transition = .flipVertical(withDuration: duration)
         case "doorsOpenHorizontal": transition = .doorsOpenHorizontal(withDuration: duration)
         case "doorsOpenVertical": transition = .doorsOpenVertical(withDuration: duration)
         case "doorsCloseHorizontal": transition = .doorsCloseHorizontal(withDuration: duration)
@@ -234,6 +255,12 @@ final class ProbeViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             self.transitionStart = Date()
             self.skView.presentScene(next, transition: transition)
+            if let pauseAt = self.argument("pauseAt").flatMap(Double.init) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + pauseAt) {
+                    self.skView.isPaused = true
+                    self.pausedMs = self.transitionStart.map { Int(Date().timeIntervalSince($0) * 1000) }
+                }
+            }
         }
     }
 
@@ -278,6 +305,7 @@ final class ProbeViewController: UIViewController {
             "incomingPaused=\(incoming.map { String($0.isPaused) } ?? "n/a")",
             "presented=\(skView.scene === incoming ? "incoming" : "outgoing")",
             "transitionElapsedMs=\(transitionStart.map { Int(Date().timeIntervalSince($0) * 1000) } ?? -1)",
+            "pausedMs=\(pausedMs ?? -1)",
         ].joined(separator: " ")
     }
 }
