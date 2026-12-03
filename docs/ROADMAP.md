@@ -874,6 +874,20 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       Recording it also fixed `filteringMode` changes after a texture's first draw being ignored.
       Checked on an Android emulator with a test scene's screenshots, and the Android app still
       draws as before.
+- [x] `bitzgroup/SpriteKit` plays `SKAudioNode`s positionally, with `isPositional` and
+      `SKScene.listener`, which completes U1. Recorded on iOS/tvOS
+      (`SKAudioPositionalParityTests`, measuring the scene's audio engine output):
+      - A sound fades by Apple's inverse-distance model, `60 / d` with `d` clamped to 60–400
+        points, times the node's `volume`.
+      - The distance is measured from the listener's position in the scene, from its own
+        position if it isn't in the scene, or from the scene's origin without a listener.
+      - The scene's anchor point and the listener's rotation change nothing, and there's no
+        panning.
+      - `isPositional = false` changed nothing on the simulators; the port plays such a node
+        unfaded, as Apple documents.
+
+      Checked on an Android emulator through AudioFlinger's track volumes (−14 dB at 300 points,
+      −4.4 dB at 100, 0 dB when not positional).
 
 ## Explicitly out of scope
 
