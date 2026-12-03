@@ -888,6 +888,20 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
 
       Checked on an Android emulator through AudioFlinger's track volumes (−14 dB at 300 points,
       −4.4 dB at 100, 0 dB when not positional).
+- [x] `bitzgroup/SpriteKit` adds inverse kinematics (`SKAction.reach`, `SKReachConstraints`),
+      which completes N5. Recorded on iOS/tvOS (`SKReachParityTests`, stepping frames through an
+      `SKRenderer`):
+      - The pose is solved once when the action starts, by cyclic coordinate descent from the
+        end node's parent up to the root node.
+      - Turns under 0.25° are skipped, and solving stops within a point of the target or when a
+        pass turns nothing. Each rotation stays within `-π..π` and its joint's limits, and bones
+        ignore scale.
+      - The joints then turn linearly to the solved pose.
+      - A velocity's duration is set when the action is made, from the end node's path over the
+        first seven eighths of the way.
+
+      The port reproduces all 32 recorded poses. Checked on an Android emulator with a sprite arm
+      reaching a target.
 
 ## Explicitly out of scope
 
