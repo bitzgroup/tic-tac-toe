@@ -783,6 +783,27 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       Android emulator with a test scene reading back the same pixels. Neither app uses crop
       nodes.
 
+- [x] `bitzgroup/SpriteKit` takes Apple's shader source unchanged, on sprites, shapes and
+      emitters (R4). Recorded on iOS/tvOS (`SKShaderParityTests`) by reading back the scene:
+      - A shader's source uses `u_texture`, `v_tex_coord`, `v_color_mix`, `u_time`,
+        `u_path_length`, `v_path_distance` and `SKDefaultShading()` without declaring them, and
+        its uniforms and attributes too.
+      - The color written is drawn as is, not multiplied by the node's alpha; the texture and
+        `v_color_mix` are premultiplied, and `SKDefaultShading()` is what the node draws without
+        a shader.
+      - `v_tex_coord` grows right and up, in a sprite's whole texture even for a sub-texture,
+        across a fill's bounding box, and across each particle.
+      - A stroke's `u_path_length` is the path's length and `v_path_distance` runs from the
+        path's start; a fill's `u_path_length` is `0`.
+      - Attributes give each node sharing a shader its own value.
+      - A shader that fails to compile draws the node as if it had none.
+
+      `SKScene.shader` applies only with `shouldEnableEffects` set, to the whole scene, so it's
+      left to the effect-node rendering (R1). The port puts declarations of the built-in symbols,
+      uniforms and attributes before the source, uploads textures bottom row first, and passes
+      path distances and attribute values as vertex attributes. Checked on an Android emulator
+      with a test scene reading back the same pixels. Neither app uses shaders.
+
 ## Explicitly out of scope
 
 - Persistence (win/loss record across app launches), accounts, networking/multiplayer — see
