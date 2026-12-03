@@ -846,6 +846,20 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       letting its transition run on. Checked on an Android emulator by replaying the probes'
       checks on screenshots of a paused test scene, and the Android app's crossFade from menu to
       game still plays.
+- [x] `bitzgroup/SpriteKit` draws `SKShapeNode.glowWidth` as Apple does, which completes R1.
+      Recorded on iOS/tvOS (`SKShapeNodeStyleParityTests`):
+      - The glow is no blur. It is the antialiased outline's linear fade, in the stroke color,
+        stretched `glowWidth` (in the node's units) further out on each side.
+      - It covers the fill inside a closed outline and goes around round ends and the outer side
+        of joins. Butt and square ends stop sharply, with or without a glow.
+      - Where the fade meets a turn, its clear edge is the fade's width past the core's corner
+        along the bisector, so inside a square's corners it is `√2` times steeper than outside.
+      - A hard-edged outline draws no glow and leaves it out of its frame.
+
+      The port builds the glow into the outline's antialiasing fringe, so it needs no offscreen
+      pass. Recording it also fixed butt and square ends fading, and the fade's shape at turns.
+      Checked on an Android emulator by replaying the probes' checks on a test scene's screenshot,
+      and the Android app's board and marks still draw as before.
 
 ## Explicitly out of scope
 
