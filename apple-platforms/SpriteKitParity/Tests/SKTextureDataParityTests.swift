@@ -82,7 +82,9 @@ final class SKTextureDataParityTests: XCTestCase {
     private let white: [UInt8] = [255, 255, 255, 255]
 
     /// Red, green, blue, white: the data's first two pixels, then its last two.
-    private var fourColors: Data { Data(red + green + blue + white) }
+    private var fourColorBytes: [UInt8] { [red, green, blue, white].flatMap { $0 } }
+
+    private var fourColors: Data { Data(fourColorBytes) }
 
     private func nearest(_ texture: SKTexture) -> SKTexture {
         texture.filteringMode = .nearest
@@ -120,7 +122,9 @@ final class SKTextureDataParityTests: XCTestCase {
 
     /// `rowLength` and `alignment` change nothing: the rows are read as if tightly packed.
     func testRowLengthAndAlignmentAreIgnored() {
-        let padded = Data(red + green + [9, 9, 9, 9] + blue + white + [9, 9, 9, 9])
+        let padding: [UInt8] = [9, 9, 9, 9]
+        let rows: [[UInt8]] = [red, green, padding, blue, white, padding]
+        let padded = Data(rows.joined())
         for (rowLength, alignment) in [(3, 4), (12, 4), (3, 1), (12, 1), (2, 8)] as [(UInt32, UInt32)] {
             let texture = nearest(SKTexture(data: padded, size: CGSize(width: 2, height: 2), rowLength: rowLength, alignment: alignment))
             let image = texels(texture)
@@ -154,7 +158,7 @@ final class SKTextureDataParityTests: XCTestCase {
         XCTAssertEqual(texture.filteringMode, .linear)
         XCTAssertFalse(texture.usesMipmaps)
         texture.filteringMode = .nearest
-        XCTAssertEqual(modify(texture, writing: red + green + blue + white), [UInt8](repeating: 0, count: 16))
+        XCTAssertEqual(modify(texture, writing: fourColorBytes), [UInt8](repeating: 0, count: 16))
         let image = texels(texture)
         XCTAssertEqual(image[0], [[0, 0, 255, 255], [255, 255, 255, 255]])
         XCTAssertEqual(image[1], [[255, 0, 0, 255], [0, 255, 0, 255]])
