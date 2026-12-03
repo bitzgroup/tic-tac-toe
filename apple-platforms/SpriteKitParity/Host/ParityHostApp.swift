@@ -152,6 +152,8 @@ final class ProbeViewController: UIViewController {
         switch scenario {
         case "transition":
             startTransitionScenario()
+        case "mipmaps":
+            startMipmapScenario()
         case "presentPaused":
             scene.isPaused = true
             skView.presentScene(scene)
@@ -178,6 +180,41 @@ final class ProbeViewController: UIViewController {
     }
 
     private var firstResponderResult: Bool?
+
+    // MARK: Mipmaps
+
+    /// Shows two 100-point sprites of the same 1024-texel stripes (white, black, black, white,
+    /// repeated) on black, shrunk below their size: left without mipmaps, right with. The texture
+    /// is made from data, or with `-fromImage` from an image.
+    private func startMipmapScenario() {
+        label.textColor = .clear
+        child.removeFromParent()
+        scene.backgroundColor = .black
+        var bytes: [UInt8] = []
+        for _ in 0..<1024 {
+            for x in 0..<1024 {
+                bytes += x % 4 == 0 || x % 4 == 3 ? [255, 255, 255, 255] : [0, 0, 0, 255]
+            }
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 1024, height: 1024), format: format).image { context in
+            UIColor.black.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 1024, height: 1024))
+            UIColor.white.setFill()
+            for x in 0..<1024 where x % 4 == 0 || x % 4 == 3 { context.fill(CGRect(x: x, y: 0, width: 1, height: 1024)) }
+        }
+        for (x, mipmaps) in [(100, false), (300, true)] {
+            let texture = ProcessInfo.processInfo.arguments.contains("-fromImage")
+                ? SKTexture(image: image)
+                : SKTexture(data: Data(bytes), size: CGSize(width: 1024, height: 1024))
+            texture.usesMipmaps = mipmaps
+            let sprite = SKSpriteNode(texture: texture, size: CGSize(width: 100, height: 100))
+            sprite.position = CGPoint(x: x, y: 200)
+            scene.addChild(sprite)
+        }
+        skView.presentScene(scene)
+    }
 
     // MARK: Transitions
 

@@ -860,6 +860,20 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       pass. Recording it also fixed butt and square ends fading, and the fade's shape at turns.
       Checked on an Android emulator by replaying the probes' checks on a test scene's screenshot,
       and the Android app's board and marks still draw as before.
+- [x] `bitzgroup/SpriteKit` builds textures from raw pixel data and adds `SKMutableTexture` and
+      `SKTexture.usesMipmaps`, part of T3. Recorded on iOS/tvOS (`SKTextureDataParityTests`,
+      `SKTextureMipmapParityUITests`):
+      - Raw pixel data is premultiplied RGBA used as it is, its first row the bottom one (the top
+        one when `flipped`). `rowLength` and `alignment` are ignored.
+      - A mutable texture starts clear. `modifyPixelData` runs its block before returning, with
+        the pixels as last written, and each change is drawn.
+      - Changing `filteringMode` after a texture has been drawn applies.
+      - `usesMipmaps` changed nothing visible on the simulators, so the port follows Apple's
+        documentation.
+
+      Recording it also fixed `filteringMode` changes after a texture's first draw being ignored.
+      Checked on an Android emulator with a test scene's screenshots, and the Android app still
+      draws as before.
 
 ## Explicitly out of scope
 
