@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00916D8F9BADE434F0F78F60 /* SKFieldKindsParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */; };
 		01A7D3891695FB3385862D07 /* SKShaderParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86488332509FA40090402B70 /* SKShaderParityTests.swift */; };
 		01B3021E366A0D7FB61829D2 /* TicTacToeMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFAC04CE7E5EA75DE40B150 /* TicTacToeMove.swift */; };
 		04A4E30ED356BF27ACA2886F /* SKLabelMultilineParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF85891F13D915A92C6C3AB3 /* SKLabelMultilineParityTests.swift */; };
@@ -205,6 +206,7 @@
 		A8245CB467238F0A0577D0A5 /* SKEmitterParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKEmitterParityTests.swift; sourceTree = "<group>"; };
 		AAF4A1F1B90B88970C6463DF /* HumanTurnState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumanTurnState.swift; sourceTree = "<group>"; };
 		AB0D07F94EE8B46027ED85F8 /* SKSceneLifecycleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKSceneLifecycleParityTests.swift; sourceTree = "<group>"; };
+		AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKFieldKindsParityTests.swift; sourceTree = "<group>"; };
 		AF85891F13D915A92C6C3AB3 /* SKLabelMultilineParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKLabelMultilineParityTests.swift; sourceTree = "<group>"; };
 		B0DBD1756E8D9124A967DDFA /* GameplayKitParityTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GameplayKitParityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B46728688C8338B1ACC88AAD /* GKEntityCopyParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKEntityCopyParityTests.swift; sourceTree = "<group>"; };
@@ -387,6 +389,7 @@
 				0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */,
 				42D6FC6D176A36DCBB2CB3EF /* SKEffectNodeParityTests.swift */,
 				A8245CB467238F0A0577D0A5 /* SKEmitterParityTests.swift */,
+				AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */,
 				459ED7A88F8E1DA4F59376C7 /* SKFieldParityTests.swift */,
 				9B5C464783B478FEE5F480C5 /* SKKeyframeSequenceParityTests.swift */,
 				CE51AFF95BFD08D635A6206F /* SKLabelAttributedTextParityTests.swift */,
@@ -698,6 +701,7 @@
 				58C920EB13F6790C7EC6E717 /* SKCropNodeParityTests.swift in Sources */,
 				D4517F0440A548025993A1DE /* SKEffectNodeParityTests.swift in Sources */,
 				060E257BF909425AAC79F23B /* SKEmitterParityTests.swift in Sources */,
+				00916D8F9BADE434F0F78F60 /* SKFieldKindsParityTests.swift in Sources */,
 				897D79483E09D8559EA4FAEE /* SKFieldParityTests.swift in Sources */,
 				C173DCCDCA34C590FA59AB6D /* SKKeyframeSequenceParityTests.swift in Sources */,
 				D6A42010B916BA2067BB0C98 /* SKLabelAttributedTextParityTests.swift in Sources */,

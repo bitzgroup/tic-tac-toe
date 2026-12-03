@@ -902,6 +902,21 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
 
       The port reproduces all 32 recorded poses. Checked on an Android emulator with a sprite arm
       reaching a target.
+- [x] `bitzgroup/SpriteKit` adds the remaining field kinds and `SKPhysicsWorld.sampleFields(at:)`,
+      the first half of P5. Recorded on iOS/tvOS (`SKFieldKindsParityTests`), with fields working
+      in meters and their forces in newtons on a body's mass:
+      - Spring, electric and magnetic fields have Apple's default falloffs (−1, 1 and 1). Any
+        nonzero charge, of either sign, switches the magnetic field on equally.
+      - A vortex accelerates a body at `strength / mass²`, and not at all while `|strength × mass|`
+        is below 2⁻¹⁵.
+      - Noise is a force, and turbulence an acceleration growing with the square of the speed.
+      - A custom field's evaluator gets the body turned by the field's rotation, plus the world's
+        running time.
+      - Linear fields turn with the field node.
+      - `sampleFields` sums the forces on a 1 kg unit charge at rest.
+
+      Noise and turbulence use the port's own noise. Checked on an Android emulator with bodies
+      circling under a vortex plus a spring field.
 
 ## Explicitly out of scope
 
