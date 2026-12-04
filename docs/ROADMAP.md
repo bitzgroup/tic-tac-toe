@@ -917,6 +917,20 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
 
       Noise and turbulence use the port's own noise. Checked on an Android emulator with bodies
       circling under a vortex plus a spring field.
+- [x] `bitzgroup/SpriteKit` adds `SKRegion`, `SKFieldNode.region` and an enforced
+      `isExclusive`, part of P5. Recorded on iOS/tvOS (`SKRegionParityTests`):
+      - A circle contains its edge, and a radius of 0 or less contains every point.
+      - A rectangle is centered on the origin and leaves out its edges.
+      - A path fills by the even-odd rule, with its edges included.
+      - `byDifference(from:)` takes its argument away from the receiver.
+      - A field acts on a body whose center is in its region, in the field node's coordinates.
+      - An exclusive field shuts out every other field where it acts. Of several exclusive
+        fields, the one that joined the scene first wins.
+
+      Reading `SKRegion.path` crashes on the simulators, so it isn't recorded. The probes also
+      found that a field's strength changes with its node's scale, which the port ignores
+      (logged as P9). Checked on an Android emulator with bodies inside a region and under an
+      exclusive field.
 
 ## Explicitly out of scope
 
