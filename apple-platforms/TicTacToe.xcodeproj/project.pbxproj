@@ -109,6 +109,7 @@
 		F0AA403943B23AB8567D2E4A /* GKSphereObstacleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6815B91C3FEEBD53304172B4 /* GKSphereObstacleParityTests.swift */; };
 		F70E0262CE1A6AFB5F47D59B /* SKTileMapParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A0CDF7159CBD5350926293 /* SKTileMapParityTests.swift */; };
 		F7B19D1504FE26152701F9D0 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654DA0F3FE1203B9CABA92A9 /* Strings.swift */; };
+		F8313E7A8877B4A44849FD56 /* SKNoiseTextureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC65B17D3A7FBE8135818A8A /* SKNoiseTextureParityTests.swift */; };
 		F8CEE118E60C40BC514B9BF0 /* SKViewLifecycleParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89F34B3B56977CD8C1A3F81 /* SKViewLifecycleParityUITests.swift */; };
 		F9449645642116902E7199F4 /* SKTouchTapCountParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B4D2282A8AD7422289BF58 /* SKTouchTapCountParityUITests.swift */; };
 		F99022B978A50786FF04BA36 /* SKPhysicsBodyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95D271375470FECE5A0DAAE /* SKPhysicsBodyParityTests.swift */; };
@@ -216,6 +217,7 @@
 		AAF4A1F1B90B88970C6463DF /* HumanTurnState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumanTurnState.swift; sourceTree = "<group>"; };
 		AB0D07F94EE8B46027ED85F8 /* SKSceneLifecycleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKSceneLifecycleParityTests.swift; sourceTree = "<group>"; };
 		AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKFieldKindsParityTests.swift; sourceTree = "<group>"; };
+		AC65B17D3A7FBE8135818A8A /* SKNoiseTextureParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNoiseTextureParityTests.swift; sourceTree = "<group>"; };
 		AF85891F13D915A92C6C3AB3 /* SKLabelMultilineParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKLabelMultilineParityTests.swift; sourceTree = "<group>"; };
 		AFA6814D270C233C4EE866A9 /* SKRegionParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKRegionParityTests.swift; sourceTree = "<group>"; };
 		B0DBD1756E8D9124A967DDFA /* GameplayKitParityTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GameplayKitParityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -411,6 +413,7 @@
 				73E03748AA8892618E17BD1F /* SKNodeHierarchyParityTests.swift */,
 				EC8A96FD54B635F728C4AFF5 /* SKNodePointQueryParityTests.swift */,
 				46A790FC45CC1883E3AD5C46 /* SKNodeSearchParityTests.swift */,
+				AC65B17D3A7FBE8135818A8A /* SKNoiseTextureParityTests.swift */,
 				683A9F6789306F05F5303CA3 /* SKPhysicsActionParityTests.swift */,
 				A51D29EA9F7C6B8CCB69A7E3 /* SKPhysicsAngularParityTests.swift */,
 				E95D271375470FECE5A0DAAE /* SKPhysicsBodyParityTests.swift */,
@@ -728,6 +731,7 @@
 				CFE3EBC843ACD7E53852D773 /* SKNodeHierarchyParityTests.swift in Sources */,
 				E278D98CE8C673C94FC01C77 /* SKNodePointQueryParityTests.swift in Sources */,
 				EFE8C790FAFAD06377713E7F /* SKNodeSearchParityTests.swift in Sources */,
+				F8313E7A8877B4A44849FD56 /* SKNoiseTextureParityTests.swift in Sources */,
 				6665F37D1DA388B071179A2A /* SKPhysicsActionParityTests.swift in Sources */,
 				7A2DDB3B1BAC3C90C8630B1C /* SKPhysicsAngularParityTests.swift in Sources */,
 				F99022B978A50786FF04BA36 /* SKPhysicsBodyParityTests.swift in Sources */,
