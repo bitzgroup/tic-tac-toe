@@ -959,6 +959,19 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       The port reproduces the recorded positions and rotations to within about a thousandth of a
       point. Checked on an Android emulator with a limited pin, a motor, a weld, a rail and a
       rope.
+- [x] `bitzgroup/SpriteKit` scales field nodes' fields as Apple's do (P9); its fields had
+      ignored their node's scale. Recorded on iOS/tvOS (`SKFieldScaleParityTests`):
+      - With its parents' scales included, a field is `√|xScale × yScale|` times stronger.
+      - The distance and direction a field acts along are the body's offset divided by the
+        scale: along the scene's axes for radial, spring, electric, magnetic, vortex and drag
+        fields, after turning it by the field's rotation for noise, turbulence and custom fields.
+      - A linear field's vector isn't scaled, and a custom field's force isn't multiplied.
+
+      Recording it also found that a velocity field sets its vector in meters per second whatever
+      its strength, falloff, rotation or scale (the port used the vector times `strength` in
+      points per second), and that noise fields are sampled with the field's rotation; both fixed
+      in the port. Checked on an Android emulator with a scaled velocity field and a scaled,
+      turned linear field.
 
 ## Explicitly out of scope
 
