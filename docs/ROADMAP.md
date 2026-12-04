@@ -987,6 +987,17 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
 
       Checked on an Android emulator with real bitmaps: a gradient field under gravity, a
       sub-texture and a field whose texture was taken away.
+- [x] `bitzgroup/SpriteKit` adds noise textures (`SKTexture(noiseWithSmoothness:size:grayscale:)`,
+      `SKTexture(vectorNoiseWithSmoothness:size:)`), T3's remaining item apart from normal maps.
+      Apple's pixels are the same every time, on iOS and tvOS alike, but undocumented, so only
+      their structure is recorded on iOS/tvOS (`SKNoiseTextureParityTests`) and the port uses its
+      own noise:
+      - The size is rounded to whole pixels, and values span `14..240`.
+      - Grayscale noise has the same value in every channel, alpha included; color and vector
+        noise are four independent channels with the colors capped at alpha.
+      - The smoothness, not clamped, sets the feature size in pixels whatever the texture's size.
+
+      Checked on an Android emulator by drawing each kind at several smoothnesses.
 
 ## Explicitly out of scope
 
