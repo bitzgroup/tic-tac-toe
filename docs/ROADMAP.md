@@ -931,6 +931,17 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       found that a field's strength changes with its node's scale, which the port ignores
       (logged as P9). Checked on an Android emulator with bodies inside a region and under an
       exclusive field.
+- [x] `bitzgroup/SpriteKit` reports `SKPhysicsContact.collisionImpulse`, part of P5, where it
+      had always been 0. Recorded on iOS/tvOS (`SKCollisionImpulseParityTests`):
+      - The value is the normal impulse at the first contact point, in kilograms times points
+        per second. A ball reports its mass times its change of speed, with the bounce included.
+      - Friction doesn't count.
+      - A box landing flat reports about half, since its two corners share the push.
+      - `didEnd` reports the impulse of the last step in which the bodies touched.
+
+      For a pair that doesn't collide, Apple reports a number that grows with the square of the
+      speed; the port reports 0. Checked on an Android emulator, where balls hitting a floor
+      report Apple's exact numbers.
 
 ## Explicitly out of scope
 
