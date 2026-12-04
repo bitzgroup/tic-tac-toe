@@ -942,6 +942,23 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       For a pair that doesn't collide, Apple reports a number that grows with the square of the
       speed; the port reports 0. Checked on an Android emulator, where balls hitting a floor
       report Apple's exact numbers.
+- [x] `bitzgroup/SpriteKit` solves joints as Box2D 2.3 does, with limits and reaction forces,
+      completing P5's joint item; its joints had only moved bodies, never turned them. Recorded
+      on iOS/tvOS (`SKPhysicsJointParityTests`, stepping frames through an `SKRenderer`):
+      - A box pinned at one end swings like a pendulum, a fixed joint welds, and a sliding
+        joint's axis turns with `bodyA`.
+      - Bodies a joint connects neither collide nor report contact.
+      - Pin angle limits and sliding distance limits are measured from the bodies' placement
+        when the joint is added. A body is stopped the step after it passes a limit and moved
+        back to 2° or 0.675 points past it.
+      - A pin's `frictionTorque` is a motor's torque in newton-meters, driving at
+        `rotationSpeed`.
+      - `reactionForce`/`reactionTorque` are the impulses the joint gave `bodyB` in the last
+        1/120-second step; a pin's torque counts only its limits.
+
+      The port reproduces the recorded positions and rotations to within about a thousandth of a
+      point. Checked on an Android emulator with a limited pin, a motor, a weld, a rail and a
+      rope.
 
 ## Explicitly out of scope
 

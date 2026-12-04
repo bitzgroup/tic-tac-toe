@@ -30,6 +30,7 @@
 		269C9521C233BB2EE5647912 /* TicTacToeMatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE3552B78124F8A02219AA6B /* TicTacToeMatch.swift */; };
 		2A03F629DB11D136E6256C4F /* GKEntityCopyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B46728688C8338B1ACC88AAD /* GKEntityCopyParityTests.swift */; };
 		2A0E500DF5A84BBEF4F08857 /* SKPhysicsScaleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC785539EC81A81FF32BF9A /* SKPhysicsScaleParityTests.swift */; };
+		2AB03ED39992A0896934E57D /* SKPhysicsJointParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 140E334D9ED18FA2A6EA2A9B /* SKPhysicsJointParityTests.swift */; };
 		2C6F743778F39D89CE66FAA4 /* SKViewPauseParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDCD19D034B196A3F78D12B9 /* SKViewPauseParityTests.swift */; };
 		3430BEA36903F6035128E24F /* SKPhysicsCompoundParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DA2EEC318FEAA3670D3189A /* SKPhysicsCompoundParityTests.swift */; };
 		3A158268B2CD9F56D39526C9 /* GKRandomParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6038F9FDAE3EF08975E8A39 /* GKRandomParityTests.swift */; };
@@ -148,6 +149,7 @@
 		10E0859E5DA7E389123B0A1A /* TicTacToeGameModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeGameModelTests.swift; sourceTree = "<group>"; };
 		1194ABAC7B6186D70E42B81E /* SKShapeNodeStyleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKShapeNodeStyleParityTests.swift; sourceTree = "<group>"; };
 		13648B8A99BBB9D87D896C61 /* TurnBeginState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnBeginState.swift; sourceTree = "<group>"; };
+		140E334D9ED18FA2A6EA2A9B /* SKPhysicsJointParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsJointParityTests.swift; sourceTree = "<group>"; };
 		15A4B1C7A4B69CC1526BC78D /* GKSKBridgeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKSKBridgeParityTests.swift; sourceTree = "<group>"; };
 		1C8A3531C9A3FCEAF25CE664 /* SKConstraintParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKConstraintParityTests.swift; sourceTree = "<group>"; };
 		1EADBD623B642EAC8FAC569D /* GKRTreeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKRTreeParityTests.swift; sourceTree = "<group>"; };
@@ -408,6 +410,7 @@
 				A51D29EA9F7C6B8CCB69A7E3 /* SKPhysicsAngularParityTests.swift */,
 				E95D271375470FECE5A0DAAE /* SKPhysicsBodyParityTests.swift */,
 				8DA2EEC318FEAA3670D3189A /* SKPhysicsCompoundParityTests.swift */,
+				140E334D9ED18FA2A6EA2A9B /* SKPhysicsJointParityTests.swift */,
 				98FDB564D01736673D7A09E8 /* SKPhysicsParityTestCase.swift */,
 				A372102F1BC050CE1277814B /* SKPhysicsQueryParityTests.swift */,
 				0BC785539EC81A81FF32BF9A /* SKPhysicsScaleParityTests.swift */,
@@ -722,6 +725,7 @@
 				7A2DDB3B1BAC3C90C8630B1C /* SKPhysicsAngularParityTests.swift in Sources */,
 				F99022B978A50786FF04BA36 /* SKPhysicsBodyParityTests.swift in Sources */,
 				3430BEA36903F6035128E24F /* SKPhysicsCompoundParityTests.swift in Sources */,
+				2AB03ED39992A0896934E57D /* SKPhysicsJointParityTests.swift in Sources */,
 				A259203494EBF884DA112E7C /* SKPhysicsParityTestCase.swift in Sources */,
 				4D17A197966EED4E2545414E /* SKPhysicsQueryParityTests.swift in Sources */,
 				2A0E500DF5A84BBEF4F08857 /* SKPhysicsScaleParityTests.swift in Sources */,
