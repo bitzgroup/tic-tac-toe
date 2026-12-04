@@ -972,6 +972,21 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       points per second), and that noise fields are sampled with the field's rotation; both fixed
       in the port. Checked on an Android emulator with a scaled velocity field and a scaled,
       turned linear field.
+- [x] `bitzgroup/SpriteKit` adds the texture-driven velocity field (`velocityField(with:)`),
+      completing P5. Recorded on iOS/tvOS (`SKTextureVelocityFieldParityTests`), Apple's isn't
+      what its documentation suggests:
+      - The texture is a lookup table indexed by the body's own velocity at the start of the
+        step, turned by the field's rotation, not a map of the scene: column
+        `width / 2 + v.x × width`, row `height / 2 + v.y × height` from the top, `v` in meters per
+        second, truncated towards zero. A velocity outside the texture stops the body.
+      - A texel's red and green bytes `c` are `(c − 127) / 127` m/s times alpha over 255, and
+        the velocity set is that times `(strength × √|xScale × yScale| / d^falloff)²`, with no
+        gravity added.
+      - `texture` reads back `nil` on velocity fields, and a copy of a texture field sets no
+        velocity.
+
+      Checked on an Android emulator with real bitmaps: a gradient field under gravity, a
+      sub-texture and a field whose texture was taken away.
 
 ## Explicitly out of scope
 
