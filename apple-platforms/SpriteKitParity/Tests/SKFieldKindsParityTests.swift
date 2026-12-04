@@ -173,8 +173,9 @@ final class SKFieldKindsParityTests: SKPhysicsParityTestCase {
 
     /// A custom field's block gets the body's position from the field node and its velocity, in
     /// meters, both turned by the field node's rotation (not undone: a field turned a quarter
-    /// turn counterclockwise sees a body to its right as above it), its scale left out; and the
-    /// body's mass and charge. The force it returns is in newtons, along the scene's axes.
+    /// turn counterclockwise sees a body to its right as above it), the position then divided by
+    /// its scale (`SKFieldScaleParityTests`; here the scale is along the turned offset's unmoved
+    /// axis); and the body's mass and charge. The force it returns is in newtons, along the scene's axes.
     func testACustomFieldsBlockGetsTheBodyTurnedByTheFieldsRotation() {
         var calls: [(position: vector_float3, velocity: vector_float3, mass: Float, charge: Float, time: TimeInterval)] = []
         let field = SKFieldNode.customField { position, velocity, mass, charge, time in
