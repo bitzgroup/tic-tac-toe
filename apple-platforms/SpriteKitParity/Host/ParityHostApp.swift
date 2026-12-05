@@ -52,12 +52,35 @@ final class ProbeScene: SKScene {
         log("changed", presses)
     }
 
+    /// Every focus update the focus engine reported to the scene, as `<previous>><next>`.
+    var focusLog: [String] = []
+
+    override func didUpdateFocus(in context: UIFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator) {
+        focusLog.append("\(focusName(context.previouslyFocusedItem))>\(focusName(context.nextFocusedItem))")
+    }
+
     override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         log("ended", presses)
     }
 
     override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         log("cancelled", presses)
+    }
+}
+
+func focusName(_ item: UIFocusItem?) -> String {
+    guard let item else { return "nil" }
+    if let node = item as? SKNode { return node.name ?? "unnamed" }
+    if let view = item as? UIView, let id = view.accessibilityIdentifier { return id }
+    return String(describing: type(of: item))
+}
+
+/// A focusable square of the `focus` scenario: logs the presses delivered to it.
+final class FocusProbeNode: SKSpriteNode {
+    static var pressLog: [String] = []
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        for press in presses { Self.pressLog.append("\(name ?? "?"):\(press.type.probeName)") }
     }
 }
 
@@ -157,6 +180,8 @@ final class ProbeViewController: UIViewController {
         case "presentPaused":
             scene.isPaused = true
             skView.presentScene(scene)
+        case "focus":
+            startFocusScenario()
         case "touches":
             // Touches go to the scene itself, not the press-probe child covering it.
             child.isUserInteractionEnabled = false
@@ -180,6 +205,39 @@ final class ProbeViewController: UIViewController {
     }
 
     private var firstResponderResult: Bool?
+
+    // MARK: Focus
+
+    /// Four focusable, interactive 80-point squares on the 400-point scene: `A` top left, `B` top
+    /// right, `C` bottom left, `D` bottom right. With `-preferA true`, the view controller prefers `A`
+    /// as its focus environment.
+    private func startFocusScenario() {
+        // One line keeps the state label from covering the squares.
+        label.numberOfLines = 1
+        child.removeFromParent()
+        for (name, x, y) in [("A", 100, 300), ("B", 300, 300), ("C", 100, 100), ("D", 300, 100)] {
+            let node = FocusProbeNode(color: .darkGray, size: CGSize(width: 80, height: 80))
+            node.name = name
+            node.position = CGPoint(x: x, y: y)
+            node.focusBehavior = .focusable
+            node.isUserInteractionEnabled = true
+            scene.addChild(node)
+        }
+        skView.presentScene(scene)
+    }
+
+    override var preferredFocusEnvironments: [UIFocusEnvironment] {
+        if argument("preferA") != nil, let a = scene.childNode(withName: "A") { return [a] }
+        return super.preferredFocusEnvironments
+    }
+
+    /// The first issue `UIFocusDebugger` finds with focusing [name], or `none`.
+    private func focusIssue(_ name: String) -> String {
+        guard let node = scene.childNode(withName: name) else { return "" }
+        let report = UIFocusDebugger.checkFocusability(for: node).description
+        if report.contains("not visible onscreen") { return "notVisibleOnscreen" }
+        return report.contains("ISSUE") ? "other" : "none"
+    }
 
     // MARK: Mipmaps
 
@@ -343,6 +401,11 @@ final class ProbeViewController: UIViewController {
             "presented=\(skView.scene === incoming ? "incoming" : "outgoing")",
             "transitionElapsedMs=\(transitionStart.map { Int(Date().timeIntervalSince($0) * 1000) } ?? -1)",
             "pausedMs=\(pausedMs ?? -1)",
+            "focused=\(focusName(view.window?.windowScene?.focusSystem?.focusedItem))",
+            "focusLog=\(scene.focusLog.joined(separator: ","))",
+            "focusPresses=\(FocusProbeNode.pressLog.joined(separator: ","))",
+            "focusIssueB=\(focusIssue("B"))",
+            "focusItems=\((skView.focusItemContainer?.focusItems(in: skView.bounds) ?? []).map { focusName($0) }.joined(separator: ","))",
         ].joined(separator: " ")
     }
 }

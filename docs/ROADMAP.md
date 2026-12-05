@@ -998,6 +998,18 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       - The smoothness, not clamped, sets the feature size in pixels whatever the texture's size.
 
       Checked on an Android emulator by drawing each kind at several smoothnesses.
+- [x] `bitzgroup/SpriteKit` adds node focus (`SKNode.focusBehavior` and Apple's focus-environment
+      members), I2. `SKNodeFocusParityTests` (iOS/tvOS) records the default, `canBecomeFocused`,
+      `copy()`, each node's focus environment, and which nodes a presenting `SKView` offers the
+      focus system: focusable or occluding ones that are interactive, visible and not
+      transparent. `SKNodeFocusParityUITests` (tvOS) records that on the tvOS 27.2 simulator
+      Apple's focus engine reports every node "not visible onscreen", so a preferred node takes
+      focus but the remote never moves it and the node gets no presses; the port follows Apple's
+      documentation there, with its own nearest-node pick for forwarded arrow presses. The probe
+      host gains a `focus` scenario for it.
+
+      Checked on an Android emulator with D-pad key events over four focusable squares and an
+      occluder.
 
 ## Explicitly out of scope
 
