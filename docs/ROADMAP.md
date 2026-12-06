@@ -1019,6 +1019,15 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       the port traces its own outline, within a texel of Apple's.
 
       Checked on an Android emulator by dropping a ball onto an L-shaped texture body.
+- [x] `bitzgroup/GKSKBridge` adds `obstaclesFromSpriteTextures(sprites, accuracy)`, Apple's
+      `SKNode.obstacles(fromSpriteTextures:accuracy:)`, completing its K2; `bitzgroup/SpriteKit`
+      adds `spriteTextureOutline(sprite, accuracy)` for it, an addition like `physicsBodyOutline`.
+      No probe records it: on the iOS/tvOS 27.2 simulators Apple's function crashes for any sprite
+      with a texture (its internal texture body fails to build), and on iOS even for an empty
+      list, so the port follows Apple's documentation, tracing the texture as a texture body is
+      traced.
+
+      Checked on an Android emulator with a rotated L-shaped sprite at several accuracies.
 
 ## Explicitly out of scope
 
