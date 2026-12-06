@@ -1010,6 +1010,15 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
 
       Checked on an Android emulator with D-pad key events over four focusable squares and an
       occluder.
+- [x] `bitzgroup/SpriteKit` adds texture physics bodies (`SKPhysicsBody(texture:size:)`,
+      `SKPhysicsBody(texture:alphaThreshold:size:)`), its new P10. `SKPhysicsTextureBodyParityTests`
+      (iOS/tvOS) records them through point queries and areas: the strict alpha threshold and its
+      default of about `0.05`; only the shape found first scanning rows from the bottom, connected
+      by edges or corners, with holes filled; an outline about half a texel inside the solid
+      texels; and no body for shapes under about 3 by 3 texels. Apple's tracing is undocumented, so
+      the port traces its own outline, within a texel of Apple's.
+
+      Checked on an Android emulator by dropping a ball onto an L-shaped texture body.
 
 ## Explicitly out of scope
 
