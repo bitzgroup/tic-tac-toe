@@ -1028,6 +1028,10 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       traced.
 
       Checked on an Android emulator with a rotated L-shaped sprite at several accuracies.
+- [x] `bitzgroup/SpriteKit` strokes the last segment of an open path that ends where it started
+      (for example `SKShapeNode.points(...)` with its first point repeated at the end), as Apple
+      does; it had been dropped as if the path were closed. Found while drawing the texture
+      obstacles above; checked on an Android emulator.
 
 ## Explicitly out of scope
 
