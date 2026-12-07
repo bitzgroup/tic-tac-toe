@@ -1037,6 +1037,21 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       and `bitzgroup/GKSKBridge`'s, being empty, is removed. This repo was released alongside as
       `v0.5.0`, numbered to match, with its submodules pinned to the three `0.5.0` tags; both apps
       report version `0.5.0`.
+- [x] `bitzgroup/SpriteKit` adds `SKLightNode`, which its parity plan had left out of scope. The new
+      `SKLightNodeParityTests` (18 tests, on iOS and tvOS simulators) record Apple's 2D lighting
+      model by reading lit sprites' pixels back:
+      - the light sits a quarter of the scene's smaller side above it;
+      - diffuse, ambient and a white specular term make up the light, all but the ambient
+        attenuated by `falloff`;
+      - shadows are hard and follow the caster's alpha, and `shadowedBitMask` has no effect;
+      - `generatingNormalMap` encodes normals Apple's way, with a default contrast of 12.
+
+      The port implements this model, along with `normalTexture`, the lighting bit masks and the
+      normal-texture actions. Its deviations are listed in its `docs/API_COMPATIBILITY.md`, under
+      "Lighting". Checked on an Android emulator by redrawing the probes' cases and reading the
+      pixels back: 6614 of 6616 checks matched within the probes' tolerances. The two misses are a
+      flat normal texture coming out one step away from no normal texture, where Apple's values are
+      identical.
 
 ## Explicitly out of scope
 
