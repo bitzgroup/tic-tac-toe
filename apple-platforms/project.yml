@@ -23,6 +23,8 @@ targets:
       properties:
         UILaunchScreen: {}
         CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: 0.5.0
+        CFBundleVersion: "2"
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:
