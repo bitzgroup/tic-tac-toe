@@ -1,0 +1,1301 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00916D8F9BADE434F0F78F60 /* SKFieldKindsParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */; };
+		01A7D3891695FB3385862D07 /* SKShaderParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86488332509FA40090402B70 /* SKShaderParityTests.swift */; };
+		01B3021E366A0D7FB61829D2 /* TicTacToeMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFAC04CE7E5EA75DE40B150 /* TicTacToeMove.swift */; };
+		04A4E30ED356BF27ACA2886F /* SKLabelMultilineParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF85891F13D915A92C6C3AB3 /* SKLabelMultilineParityTests.swift */; };
+		060E257BF909425AAC79F23B /* SKEmitterParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8245CB467238F0A0577D0A5 /* SKEmitterParityTests.swift */; };
+		073776E7213C757643BCA5F1 /* SKTextureVelocityFieldParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81A73BB71CBE238E0C7764B1 /* SKTextureVelocityFieldParityTests.swift */; };
+		078DEEF081476D77DEA74A85 /* SKTileAutomapParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894E54DDFCCEA1C5C837D594 /* SKTileAutomapParityTests.swift */; };
+		0CDCA30504BFD4EA00C170EF /* GKCustomNodeClassParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF3928EC00FDC527DB0E3FC /* GKCustomNodeClassParityTests.swift */; };
+		0FFAC7CC789B87B77C4B0F32 /* GameplayKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B58F32345774E4B9660BA8F /* GameplayKit.framework */; };
+		127BA6C817366DD44AE80793 /* TicTacToeBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450F612B1AA82CC46C2AAB46 /* TicTacToeBoardTests.swift */; };
+		14309156E2F4894F6BE38301 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 86E7EA53D85625E1CE54B073 /* Localizable.xcstrings */; };
+		153D8EC5AB42DB3428E9049E /* TicTacToeHardStrategistParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FBF29FF27F06565323EA76 /* TicTacToeHardStrategistParityTests.swift */; };
+		184740C0DB0E0C01BE23C1FA /* GameplayKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B58F32345774E4B9660BA8F /* GameplayKit.framework */; };
+		1D0555B3ED26DB3E931E89B9 /* GKNoiseTextureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA3C78F90C80172B61309A2 /* GKNoiseTextureParityTests.swift */; };
+		1DECFDE4ED09A902FAA63F10 /* SKCameraParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FF115C36BCAD16BBB83B7B /* SKCameraParityTests.swift */; };
+		1E374A3CFB70926B5419BD4C /* SKSpriteSizeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08B1AF4267E8F264B3268BC /* SKSpriteSizeParityTests.swift */; };
+		204E5A337D0827DD7C1EB3E3 /* SKPhysicsTextureBodyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF6B686EB5214B5A8AF7449 /* SKPhysicsTextureBodyParityTests.swift */; };
+		20A0DE627A177618863F3DF8 /* SKActionTimingParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6996D7438D8D25873B1F3208 /* SKActionTimingParityTests.swift */; };
+		24588D485B0D5062B1805E24 /* SKScenePressesParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CC7EBB7EB52D269B7751BD /* SKScenePressesParityUITests.swift */; };
+		24E5D248C6B8B32D20DAC793 /* GameOverState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95ADDAA98AC38282222B742A /* GameOverState.swift */; };
+		250988AB09C68DBFDEF81653 /* SKViewTextureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8702FFCBD088D652CC39A2B1 /* SKViewTextureParityTests.swift */; };
+		25262405C7AA219C37FD16FF /* TicTacToeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27183FDCF95623562E0C2741 /* TicTacToeApp.swift */; };
+		269C9521C233BB2EE5647912 /* TicTacToeMatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE3552B78124F8A02219AA6B /* TicTacToeMatch.swift */; };
+		2A03F629DB11D136E6256C4F /* GKEntityCopyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B46728688C8338B1ACC88AAD /* GKEntityCopyParityTests.swift */; };
+		2A0E500DF5A84BBEF4F08857 /* SKPhysicsScaleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC785539EC81A81FF32BF9A /* SKPhysicsScaleParityTests.swift */; };
+		2AB03ED39992A0896934E57D /* SKPhysicsJointParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 140E334D9ED18FA2A6EA2A9B /* SKPhysicsJointParityTests.swift */; };
+		2C6F743778F39D89CE66FAA4 /* SKViewPauseParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDCD19D034B196A3F78D12B9 /* SKViewPauseParityTests.swift */; };
+		3430BEA36903F6035128E24F /* SKPhysicsCompoundParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DA2EEC318FEAA3670D3189A /* SKPhysicsCompoundParityTests.swift */; };
+		3A158268B2CD9F56D39526C9 /* GKRandomParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6038F9FDAE3EF08975E8A39 /* GKRandomParityTests.swift */; };
+		3CD1C2ABCD9B6C3DF346A26E /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46792D05C0105B6639F51427 /* GameScene.swift */; };
+		4138E63AA4D3B5A0668B2C8F /* SKShapeNodeInitParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C013B25D3D170D3E5811FEE3 /* SKShapeNodeInitParityTests.swift */; };
+		42FE19845B6AF6BAD3365578 /* GKNoiseParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC04B79F3949EE062ECE1BCF /* GKNoiseParityTests.swift */; };
+		436E58CC3950342D7371AD2A /* SKViewDelegateParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0790146F0C40299766AB6CD /* SKViewDelegateParityTests.swift */; };
+		463F03E06A9225BDAB9F6E75 /* SKNodeCopyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85561E418CAE0280FEEDE5AC /* SKNodeCopyParityTests.swift */; };
+		468A30E37BC7832D582302B6 /* GKNoiseTileMapParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B28FF04402051060364215 /* GKNoiseTileMapParityTests.swift */; };
+		47176D784D3785CB4293983F /* SKTextureNamedParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F675CE0AC18A7E14CCA1316 /* SKTextureNamedParityTests.swift */; };
+		4947F9002103F1DAFF8C0EE5 /* GKMonteCarloUnapplyCompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767084C0525713618A6EEAC3 /* GKMonteCarloUnapplyCompatibilityTests.swift */; };
+		4D17A197966EED4E2545414E /* SKPhysicsQueryParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A372102F1BC050CE1277814B /* SKPhysicsQueryParityTests.swift */; };
+		4D77777CB94DFF8E66A81CE2 /* SKSpriteBlendParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDB942AA3A6D9CAD1E509816 /* SKSpriteBlendParityTests.swift */; };
+		573B8EBC6F253A00C00548B8 /* TicTacToePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D80E2AEDEC022CD3F469426 /* TicTacToePlayer.swift */; };
+		58C920EB13F6790C7EC6E717 /* SKCropNodeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */; };
+		5A0C83D99FA852C45A7D3455 /* SKCollisionImpulseParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28003053F254F9EA5D05C455 /* SKCollisionImpulseParityTests.swift */; };
+		5B26A235591B6BCCD046D488 /* GKSKBridgeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A4B1C7A4B69CC1526BC78D /* GKSKBridgeParityTests.swift */; };
+		5DA956EA9895B51B86154D77 /* HumanTurnState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF4A1F1B90B88970C6463DF /* HumanTurnState.swift */; };
+		5FC0C6D8E22118E4F04CE54D /* AITurnState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69653BC11D1FDB79827C605 /* AITurnState.swift */; };
+		6665F37D1DA388B071179A2A /* SKPhysicsActionParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683A9F6789306F05F5303CA3 /* SKPhysicsActionParityTests.swift */; };
+		6E2584D340BE71CDF65E6E14 /* TurnBeginState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13648B8A99BBB9D87D896C61 /* TurnBeginState.swift */; };
+		6EFC6594895E2F526CFB6C49 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF73A1A71459487A2945FC98 /* SpriteKit.framework */; };
+		71482F4015CE759EC6089A61 /* tap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 73BFDCB8143C82FB6163547E /* tap.mp3 */; };
+		749DE58CF843F1C803C065CA /* SKShapeNodeStyleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1194ABAC7B6186D70E42B81E /* SKShapeNodeStyleParityTests.swift */; };
+		78076D1E771BF14A3EAA44A9 /* SKNodeFocusParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5F96F061D6D28710B7A4EF /* SKNodeFocusParityTests.swift */; };
+		7A2DDB3B1BAC3C90C8630B1C /* SKPhysicsAngularParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51D29EA9F7C6B8CCB69A7E3 /* SKPhysicsAngularParityTests.swift */; };
+		7AA180D33B9568D72AD7506A /* SKFieldScaleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 447CAFDE510676FBEEB8EE38 /* SKFieldScaleParityTests.swift */; };
+		7B21D03D04523A98C68271D0 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF73A1A71459487A2945FC98 /* SpriteKit.framework */; };
+		7D6890ED12D04F41A8E9AD42 /* SKReachParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59B48BFE96DD49EC820B03D /* SKReachParityTests.swift */; };
+		80976B34FFE13B22B17C0C64 /* SKAudioPositionalParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26AA88FFEDA0B75F126996A9 /* SKAudioPositionalParityTests.swift */; };
+		82D024A006BEE4FCBFBE92C0 /* SKTextureAtlasParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A8225255641317A14E44A6 /* SKTextureAtlasParityTests.swift */; };
+		897D79483E09D8559EA4FAEE /* SKFieldParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459ED7A88F8E1DA4F59376C7 /* SKFieldParityTests.swift */; };
+		899B0B14AE832A1C47A478BF /* win.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 03B22FF31CE48E6C457E66DD /* win.mp3 */; };
+		8B6ADB1B34686AA258516E62 /* SKActionParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A73354CC61E7FA64558C5DC8 /* SKActionParityTests.swift */; };
+		94C259EC7464EA4712582709 /* SKTextureMipmapParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD6F4358C734B3066B1BFA9 /* SKTextureMipmapParityUITests.swift */; };
+		9AB0BE7601DFA3027C3B3C77 /* GKCompositeBehaviorParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B8D3DF7C54470740322C93 /* GKCompositeBehaviorParityTests.swift */; };
+		9B7661BD3311E2A55B4DFBD9 /* TicTacToeGameModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0859E5DA7E389123B0A1A /* TicTacToeGameModelTests.swift */; };
+		9F14DDA3816FB595D2FAE561 /* CellNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915C0125B3F2DABAC680B2E3 /* CellNode.swift */; };
+		9FB9D009906CB0BACC02D24D /* GKStateMachineParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F09DAECD229CD90CE907D4 /* GKStateMachineParityTests.swift */; };
+		9FBDAF56B42F03A69AEFF6C5 /* ParityAtlas.atlas in Resources */ = {isa = PBXBuildFile; fileRef = A13AFB3CCF0E8CF4532D8387 /* ParityAtlas.atlas */; };
+		A2297FBA2BD104426A1A4009 /* GKPhysicsObstacleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BA89099767DDA9C08CFE0D /* GKPhysicsObstacleParityTests.swift */; };
+		A259203494EBF884DA112E7C /* SKPhysicsParityTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98FDB564D01736673D7A09E8 /* SKPhysicsParityTestCase.swift */; };
+		A2621176142539991F1C636A /* GKGraphParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 580A26CDB4338C6EA38ACD92 /* GKGraphParityTests.swift */; };
+		A31FB7A2031F4143C6F54443 /* SKViewFrameRateParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54354E411CE8A29F25D01E1B /* SKViewFrameRateParityTests.swift */; };
+		A45C47D476075CE62F742F9A /* ParityHostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBDFE8A7ADEEF82FDD61AE8A /* ParityHostApp.swift */; };
+		A74510A07F77EDEB46CF97E6 /* SKActionTimingCurveParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC59BFF1C7324B60BBA01E3C /* SKActionTimingCurveParityTests.swift */; };
+		ACA6342E083D00775E3903D1 /* ParityProbe.png in Resources */ = {isa = PBXBuildFile; fileRef = 423D3C78889DB0A69DE57258 /* ParityProbe.png */; };
+		AD590AAA9C11247453468F50 /* SKRenderPixelParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5417E097026F21753C0F0247 /* SKRenderPixelParityTests.swift */; };
+		AFA196D2F2D3C6FE21231E70 /* TicTacToeMarkComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347281F0057617CB6C554F86 /* TicTacToeMarkComponent.swift */; };
+		B0F09AE381B31965F602EC43 /* SKRegionParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA6814D270C233C4EE866A9 /* SKRegionParityTests.swift */; };
+		B46B70BFDBC7839189D76A4B /* SKTextureDataParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB75988D202FDC69EC34ED2 /* SKTextureDataParityTests.swift */; };
+		B6F1F3DC7667C032C871708E /* GKObstacleGraphParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA9FA812A3A337B5C17E7929 /* GKObstacleGraphParityTests.swift */; };
+		B74A47ED93F6C2E547AD8B5D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E9B6E0310E615E832D01DAD /* ContentView.swift */; };
+		B75EE259C4D227FC0F27B824 /* SKTransitionParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8334A28347CF1B65368FB847 /* SKTransitionParityTests.swift */; };
+		C173DCCDCA34C590FA59AB6D /* SKKeyframeSequenceParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B5C464783B478FEE5F480C5 /* SKKeyframeSequenceParityTests.swift */; };
+		C6A6636D92D30FD6876D7A40 /* SKTransitionParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA97B80B448D3C584B59E27 /* SKTransitionParityUITests.swift */; };
+		C763272B571696BA804B0BF6 /* GameScenePlaythroughTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71EE03437CC26EC038D4FC70 /* GameScenePlaythroughTests.swift */; };
+		C84D3CF64A73DE800145554E /* TicTacToeGameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B540D838B7AA2005430785 /* TicTacToeGameModel.swift */; };
+		CAA1777D8292A93DBDF769C9 /* TicTacToeHardStrategistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551CE0C21388F5EF0F5C9906 /* TicTacToeHardStrategistTests.swift */; };
+		CCB200C75C464AB7342DB604 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDCE13A25607F0FE15417537 /* Assets.xcassets */; };
+		CFA87499BC600AFFCB8B0A06 /* SKLabelColorParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2ACDBEB1333CED475D11DC6 /* SKLabelColorParityTests.swift */; };
+		CFCF32C03302BFFE7B6B1BCB /* SKViewDebugOverlayParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E718010BD2AC7A621579C0D1 /* SKViewDebugOverlayParityTests.swift */; };
+		CFE3EBC843ACD7E53852D773 /* SKNodeHierarchyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E03748AA8892618E17BD1F /* SKNodeHierarchyParityTests.swift */; };
+		D4517F0440A548025993A1DE /* SKEffectNodeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D6FC6D176A36DCBB2CB3EF /* SKEffectNodeParityTests.swift */; };
+		D47159803E33F68E31327C3D /* SKNodeFocusParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B3E8F51A99A5D8982AF7BC /* SKNodeFocusParityUITests.swift */; };
+		D6A42010B916BA2067BB0C98 /* SKLabelAttributedTextParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE51AFF95BFD08D635A6206F /* SKLabelAttributedTextParityTests.swift */; };
+		D96C325C44B81D90CE785325 /* SKConstraintParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8A3531C9A3FCEAF25CE664 /* SKConstraintParityTests.swift */; };
+		DB4E775A67F12256EC92A21A /* TicTacToeBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C1EE08157DACC314B392AD /* TicTacToeBoard.swift */; };
+		DC0F399E5DCA2EDD2633BAE5 /* GKRTreeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EADBD623B642EAC8FAC569D /* GKRTreeParityTests.swift */; };
+		E278D98CE8C673C94FC01C77 /* SKNodePointQueryParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8A96FD54B635F728C4AFF5 /* SKNodePointQueryParityTests.swift */; };
+		E356BBDFD193E93DF35E901E /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF73A1A71459487A2945FC98 /* SpriteKit.framework */; };
+		E657E8DD845AF783C9247A3D /* TurnEndState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D69612EDD3B6395F4616294C /* TurnEndState.swift */; };
+		E6D11AF1488866D9118BA628 /* GKAgentParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B78475E2B82B38E5908F6E9 /* GKAgentParityTests.swift */; };
+		E841EEF59231C672321F80CF /* SKSceneLifecycleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0D07F94EE8B46027ED85F8 /* SKSceneLifecycleParityTests.swift */; };
+		EB5DF8E9CB7EB81F04DF52FD /* MenuScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39A32CE6D3B822F52A9D425 /* MenuScene.swift */; };
+		EFE8C790FAFAD06377713E7F /* SKNodeSearchParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A790FC45CC1883E3AD5C46 /* SKNodeSearchParityTests.swift */; };
+		F0AA403943B23AB8567D2E4A /* GKSphereObstacleParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6815B91C3FEEBD53304172B4 /* GKSphereObstacleParityTests.swift */; };
+		F70E0262CE1A6AFB5F47D59B /* SKTileMapParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A0CDF7159CBD5350926293 /* SKTileMapParityTests.swift */; };
+		F7B19D1504FE26152701F9D0 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654DA0F3FE1203B9CABA92A9 /* Strings.swift */; };
+		F8313E7A8877B4A44849FD56 /* SKNoiseTextureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC65B17D3A7FBE8135818A8A /* SKNoiseTextureParityTests.swift */; };
+		F8CEE118E60C40BC514B9BF0 /* SKViewLifecycleParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89F34B3B56977CD8C1A3F81 /* SKViewLifecycleParityUITests.swift */; };
+		F9449645642116902E7199F4 /* SKTouchTapCountParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B4D2282A8AD7422289BF58 /* SKTouchTapCountParityUITests.swift */; };
+		F99022B978A50786FF04BA36 /* SKPhysicsBodyParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95D271375470FECE5A0DAAE /* SKPhysicsBodyParityTests.swift */; };
+		FCBBA59165C499FF88A5E6EB /* Score.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2E062FA69A52AB47C092BD /* Score.swift */; };
+		FF4C1EE903942E559D280E42 /* TicTacToeMarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA95D532B75D863AF6DC3F8 /* TicTacToeMarkEntity.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		484A26F438755FB82A9DC37C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5D387E305A5A1BD82E06155C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05A037E299B3F962DAFB3EBC;
+			remoteInfo = SpriteKitParityHost;
+		};
+		5BA416E99C3BBBE921D9EEEF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5D387E305A5A1BD82E06155C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05A037E299B3F962DAFB3EBC;
+			remoteInfo = SpriteKitParityHost;
+		};
+		715B5AC3CB1CB6619FD1150A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5D387E305A5A1BD82E06155C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D4FF98E1FC5D589ABB0C721;
+			remoteInfo = TicTacToe;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00CC7EBB7EB52D269B7751BD /* SKScenePressesParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKScenePressesParityUITests.swift; sourceTree = "<group>"; };
+		03B22FF31CE48E6C457E66DD /* win.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = win.mp3; sourceTree = "<group>"; };
+		0A1810662CBE38FBA1CAFACC /* SpriteKitParityTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SpriteKitParityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BC785539EC81A81FF32BF9A /* SKPhysicsScaleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsScaleParityTests.swift; sourceTree = "<group>"; };
+		0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKCropNodeParityTests.swift; sourceTree = "<group>"; };
+		0D80E2AEDEC022CD3F469426 /* TicTacToePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToePlayer.swift; sourceTree = "<group>"; };
+		0FD6F4358C734B3066B1BFA9 /* SKTextureMipmapParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTextureMipmapParityUITests.swift; sourceTree = "<group>"; };
+		10E0859E5DA7E389123B0A1A /* TicTacToeGameModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeGameModelTests.swift; sourceTree = "<group>"; };
+		1194ABAC7B6186D70E42B81E /* SKShapeNodeStyleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKShapeNodeStyleParityTests.swift; sourceTree = "<group>"; };
+		13648B8A99BBB9D87D896C61 /* TurnBeginState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnBeginState.swift; sourceTree = "<group>"; };
+		140E334D9ED18FA2A6EA2A9B /* SKPhysicsJointParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsJointParityTests.swift; sourceTree = "<group>"; };
+		14B3E8F51A99A5D8982AF7BC /* SKNodeFocusParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNodeFocusParityUITests.swift; sourceTree = "<group>"; };
+		15A4B1C7A4B69CC1526BC78D /* GKSKBridgeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKSKBridgeParityTests.swift; sourceTree = "<group>"; };
+		1C8A3531C9A3FCEAF25CE664 /* SKConstraintParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKConstraintParityTests.swift; sourceTree = "<group>"; };
+		1EADBD623B642EAC8FAC569D /* GKRTreeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKRTreeParityTests.swift; sourceTree = "<group>"; };
+		24FBF29FF27F06565323EA76 /* TicTacToeHardStrategistParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeHardStrategistParityTests.swift; sourceTree = "<group>"; };
+		26AA88FFEDA0B75F126996A9 /* SKAudioPositionalParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKAudioPositionalParityTests.swift; sourceTree = "<group>"; };
+		27183FDCF95623562E0C2741 /* TicTacToeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeApp.swift; sourceTree = "<group>"; };
+		28003053F254F9EA5D05C455 /* SKCollisionImpulseParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKCollisionImpulseParityTests.swift; sourceTree = "<group>"; };
+		32B8D3DF7C54470740322C93 /* GKCompositeBehaviorParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKCompositeBehaviorParityTests.swift; sourceTree = "<group>"; };
+		347281F0057617CB6C554F86 /* TicTacToeMarkComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeMarkComponent.swift; sourceTree = "<group>"; };
+		3B5F96F061D6D28710B7A4EF /* SKNodeFocusParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNodeFocusParityTests.swift; sourceTree = "<group>"; };
+		3FF3928EC00FDC527DB0E3FC /* GKCustomNodeClassParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKCustomNodeClassParityTests.swift; sourceTree = "<group>"; };
+		423D3C78889DB0A69DE57258 /* ParityProbe.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ParityProbe.png; sourceTree = "<group>"; };
+		42D6FC6D176A36DCBB2CB3EF /* SKEffectNodeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKEffectNodeParityTests.swift; sourceTree = "<group>"; };
+		447CAFDE510676FBEEB8EE38 /* SKFieldScaleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKFieldScaleParityTests.swift; sourceTree = "<group>"; };
+		450F612B1AA82CC46C2AAB46 /* TicTacToeBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeBoardTests.swift; sourceTree = "<group>"; };
+		459ED7A88F8E1DA4F59376C7 /* SKFieldParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKFieldParityTests.swift; sourceTree = "<group>"; };
+		46792D05C0105B6639F51427 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		46A790FC45CC1883E3AD5C46 /* SKNodeSearchParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNodeSearchParityTests.swift; sourceTree = "<group>"; };
+		5417E097026F21753C0F0247 /* SKRenderPixelParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKRenderPixelParityTests.swift; sourceTree = "<group>"; };
+		543261ECCBB6FFA25BE282DA /* TicTacToeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TicTacToeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		54354E411CE8A29F25D01E1B /* SKViewFrameRateParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKViewFrameRateParityTests.swift; sourceTree = "<group>"; };
+		551CE0C21388F5EF0F5C9906 /* TicTacToeHardStrategistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeHardStrategistTests.swift; sourceTree = "<group>"; };
+		580A26CDB4338C6EA38ACD92 /* GKGraphParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKGraphParityTests.swift; sourceTree = "<group>"; };
+		5B78475E2B82B38E5908F6E9 /* GKAgentParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKAgentParityTests.swift; sourceTree = "<group>"; };
+		5E9B6E0310E615E832D01DAD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		654DA0F3FE1203B9CABA92A9 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		6815B91C3FEEBD53304172B4 /* GKSphereObstacleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKSphereObstacleParityTests.swift; sourceTree = "<group>"; };
+		683A9F6789306F05F5303CA3 /* SKPhysicsActionParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsActionParityTests.swift; sourceTree = "<group>"; };
+		6996D7438D8D25873B1F3208 /* SKActionTimingParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKActionTimingParityTests.swift; sourceTree = "<group>"; };
+		6BA3C78F90C80172B61309A2 /* GKNoiseTextureParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKNoiseTextureParityTests.swift; sourceTree = "<group>"; };
+		6BFAC04CE7E5EA75DE40B150 /* TicTacToeMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeMove.swift; sourceTree = "<group>"; };
+		6CAF0F7426C3D04F2D086CB1 /* SpriteKitParityHost.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SpriteKitParityHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		71EE03437CC26EC038D4FC70 /* GameScenePlaythroughTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScenePlaythroughTests.swift; sourceTree = "<group>"; };
+		73BFDCB8143C82FB6163547E /* tap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = tap.mp3; sourceTree = "<group>"; };
+		73E03748AA8892618E17BD1F /* SKNodeHierarchyParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNodeHierarchyParityTests.swift; sourceTree = "<group>"; };
+		767084C0525713618A6EEAC3 /* GKMonteCarloUnapplyCompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKMonteCarloUnapplyCompatibilityTests.swift; sourceTree = "<group>"; };
+		76A0CDF7159CBD5350926293 /* SKTileMapParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTileMapParityTests.swift; sourceTree = "<group>"; };
+		7AB75988D202FDC69EC34ED2 /* SKTextureDataParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTextureDataParityTests.swift; sourceTree = "<group>"; };
+		7B58F32345774E4B9660BA8F /* GameplayKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameplayKit.framework; path = System/Library/Frameworks/GameplayKit.framework; sourceTree = SDKROOT; };
+		7F675CE0AC18A7E14CCA1316 /* SKTextureNamedParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTextureNamedParityTests.swift; sourceTree = "<group>"; };
+		81A73BB71CBE238E0C7764B1 /* SKTextureVelocityFieldParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTextureVelocityFieldParityTests.swift; sourceTree = "<group>"; };
+		8334A28347CF1B65368FB847 /* SKTransitionParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTransitionParityTests.swift; sourceTree = "<group>"; };
+		85561E418CAE0280FEEDE5AC /* SKNodeCopyParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNodeCopyParityTests.swift; sourceTree = "<group>"; };
+		86488332509FA40090402B70 /* SKShaderParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKShaderParityTests.swift; sourceTree = "<group>"; };
+		86E7EA53D85625E1CE54B073 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		8702FFCBD088D652CC39A2B1 /* SKViewTextureParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKViewTextureParityTests.swift; sourceTree = "<group>"; };
+		894E54DDFCCEA1C5C837D594 /* SKTileAutomapParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTileAutomapParityTests.swift; sourceTree = "<group>"; };
+		8DA2EEC318FEAA3670D3189A /* SKPhysicsCompoundParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsCompoundParityTests.swift; sourceTree = "<group>"; };
+		8F394505B183A24C2007014F /* TicTacToe.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TicTacToe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		915C0125B3F2DABAC680B2E3 /* CellNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellNode.swift; sourceTree = "<group>"; };
+		95ADDAA98AC38282222B742A /* GameOverState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverState.swift; sourceTree = "<group>"; };
+		98FDB564D01736673D7A09E8 /* SKPhysicsParityTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsParityTestCase.swift; sourceTree = "<group>"; };
+		99B540D838B7AA2005430785 /* TicTacToeGameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeGameModel.swift; sourceTree = "<group>"; };
+		9B5C464783B478FEE5F480C5 /* SKKeyframeSequenceParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKKeyframeSequenceParityTests.swift; sourceTree = "<group>"; };
+		9BA97B80B448D3C584B59E27 /* SKTransitionParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTransitionParityUITests.swift; sourceTree = "<group>"; };
+		9D7E596AD0EE76B0B3F197F1 /* SpriteKitParityUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SpriteKitParityUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A13AFB3CCF0E8CF4532D8387 /* ParityAtlas.atlas */ = {isa = PBXFileReference; lastKnownFileType = folder.skatlas; path = ParityAtlas.atlas; sourceTree = "<group>"; };
+		A372102F1BC050CE1277814B /* SKPhysicsQueryParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsQueryParityTests.swift; sourceTree = "<group>"; };
+		A39A32CE6D3B822F52A9D425 /* MenuScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuScene.swift; sourceTree = "<group>"; };
+		A51D29EA9F7C6B8CCB69A7E3 /* SKPhysicsAngularParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsAngularParityTests.swift; sourceTree = "<group>"; };
+		A73354CC61E7FA64558C5DC8 /* SKActionParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKActionParityTests.swift; sourceTree = "<group>"; };
+		A8245CB467238F0A0577D0A5 /* SKEmitterParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKEmitterParityTests.swift; sourceTree = "<group>"; };
+		AAF4A1F1B90B88970C6463DF /* HumanTurnState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumanTurnState.swift; sourceTree = "<group>"; };
+		AB0D07F94EE8B46027ED85F8 /* SKSceneLifecycleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKSceneLifecycleParityTests.swift; sourceTree = "<group>"; };
+		AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKFieldKindsParityTests.swift; sourceTree = "<group>"; };
+		AC65B17D3A7FBE8135818A8A /* SKNoiseTextureParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNoiseTextureParityTests.swift; sourceTree = "<group>"; };
+		ACF6B686EB5214B5A8AF7449 /* SKPhysicsTextureBodyParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsTextureBodyParityTests.swift; sourceTree = "<group>"; };
+		AF85891F13D915A92C6C3AB3 /* SKLabelMultilineParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKLabelMultilineParityTests.swift; sourceTree = "<group>"; };
+		AFA6814D270C233C4EE866A9 /* SKRegionParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKRegionParityTests.swift; sourceTree = "<group>"; };
+		B0DBD1756E8D9124A967DDFA /* GameplayKitParityTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GameplayKitParityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B46728688C8338B1ACC88AAD /* GKEntityCopyParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKEntityCopyParityTests.swift; sourceTree = "<group>"; };
+		B6038F9FDAE3EF08975E8A39 /* GKRandomParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKRandomParityTests.swift; sourceTree = "<group>"; };
+		B89F34B3B56977CD8C1A3F81 /* SKViewLifecycleParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKViewLifecycleParityUITests.swift; sourceTree = "<group>"; };
+		BBDFE8A7ADEEF82FDD61AE8A /* ParityHostApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityHostApp.swift; sourceTree = "<group>"; };
+		BC59BFF1C7324B60BBA01E3C /* SKActionTimingCurveParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKActionTimingCurveParityTests.swift; sourceTree = "<group>"; };
+		BDCD19D034B196A3F78D12B9 /* SKViewPauseParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKViewPauseParityTests.swift; sourceTree = "<group>"; };
+		BE3552B78124F8A02219AA6B /* TicTacToeMatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeMatch.swift; sourceTree = "<group>"; };
+		C013B25D3D170D3E5811FEE3 /* SKShapeNodeInitParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKShapeNodeInitParityTests.swift; sourceTree = "<group>"; };
+		C0790146F0C40299766AB6CD /* SKViewDelegateParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKViewDelegateParityTests.swift; sourceTree = "<group>"; };
+		C1A8225255641317A14E44A6 /* SKTextureAtlasParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTextureAtlasParityTests.swift; sourceTree = "<group>"; };
+		C2B28FF04402051060364215 /* GKNoiseTileMapParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKNoiseTileMapParityTests.swift; sourceTree = "<group>"; };
+		C9F09DAECD229CD90CE907D4 /* GKStateMachineParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKStateMachineParityTests.swift; sourceTree = "<group>"; };
+		CA9FA812A3A337B5C17E7929 /* GKObstacleGraphParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKObstacleGraphParityTests.swift; sourceTree = "<group>"; };
+		CE51AFF95BFD08D635A6206F /* SKLabelAttributedTextParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKLabelAttributedTextParityTests.swift; sourceTree = "<group>"; };
+		D69612EDD3B6395F4616294C /* TurnEndState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnEndState.swift; sourceTree = "<group>"; };
+		DC04B79F3949EE062ECE1BCF /* GKNoiseParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKNoiseParityTests.swift; sourceTree = "<group>"; };
+		DDCE13A25607F0FE15417537 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DFA95D532B75D863AF6DC3F8 /* TicTacToeMarkEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeMarkEntity.swift; sourceTree = "<group>"; };
+		E08B1AF4267E8F264B3268BC /* SKSpriteSizeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKSpriteSizeParityTests.swift; sourceTree = "<group>"; };
+		E0FF115C36BCAD16BBB83B7B /* SKCameraParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKCameraParityTests.swift; sourceTree = "<group>"; };
+		E2ACDBEB1333CED475D11DC6 /* SKLabelColorParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKLabelColorParityTests.swift; sourceTree = "<group>"; };
+		E3C1EE08157DACC314B392AD /* TicTacToeBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeBoard.swift; sourceTree = "<group>"; };
+		E59B48BFE96DD49EC820B03D /* SKReachParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKReachParityTests.swift; sourceTree = "<group>"; };
+		E69653BC11D1FDB79827C605 /* AITurnState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITurnState.swift; sourceTree = "<group>"; };
+		E718010BD2AC7A621579C0D1 /* SKViewDebugOverlayParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKViewDebugOverlayParityTests.swift; sourceTree = "<group>"; };
+		E95D271375470FECE5A0DAAE /* SKPhysicsBodyParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKPhysicsBodyParityTests.swift; sourceTree = "<group>"; };
+		EC8A96FD54B635F728C4AFF5 /* SKNodePointQueryParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKNodePointQueryParityTests.swift; sourceTree = "<group>"; };
+		F1BA89099767DDA9C08CFE0D /* GKPhysicsObstacleParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GKPhysicsObstacleParityTests.swift; sourceTree = "<group>"; };
+		F8B4D2282A8AD7422289BF58 /* SKTouchTapCountParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKTouchTapCountParityUITests.swift; sourceTree = "<group>"; };
+		FA2E062FA69A52AB47C092BD /* Score.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Score.swift; sourceTree = "<group>"; };
+		FDB942AA3A6D9CAD1E509816 /* SKSpriteBlendParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKSpriteBlendParityTests.swift; sourceTree = "<group>"; };
+		FF73A1A71459487A2945FC98 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		04549D01B3AC3931C4D5663B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EFC6594895E2F526CFB6C49 /* SpriteKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		45CD024939CBB633EAD16C15 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E356BBDFD193E93DF35E901E /* SpriteKit.framework in Frameworks */,
+				0FFAC7CC789B87B77C4B0F32 /* GameplayKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		75BA0B3539DB1E60F4367610 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				184740C0DB0E0C01BE23C1FA /* GameplayKit.framework in Frameworks */,
+				7B21D03D04523A98C68271D0 /* SpriteKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0D648B30958D63081C9ACB84 /* States */ = {
+			isa = PBXGroup;
+			children = (
+				E69653BC11D1FDB79827C605 /* AITurnState.swift */,
+				95ADDAA98AC38282222B742A /* GameOverState.swift */,
+				AAF4A1F1B90B88970C6463DF /* HumanTurnState.swift */,
+				13648B8A99BBB9D87D896C61 /* TurnBeginState.swift */,
+				D69612EDD3B6395F4616294C /* TurnEndState.swift */,
+			);
+			path = States;
+			sourceTree = "<group>";
+		};
+		0F290A2F83D97AA27EBD1662 /* Scenes */ = {
+			isa = PBXGroup;
+			children = (
+				915C0125B3F2DABAC680B2E3 /* CellNode.swift */,
+				46792D05C0105B6639F51427 /* GameScene.swift */,
+				A39A32CE6D3B822F52A9D425 /* MenuScene.swift */,
+				FA2E062FA69A52AB47C092BD /* Score.swift */,
+				654DA0F3FE1203B9CABA92A9 /* Strings.swift */,
+			);
+			path = Scenes;
+			sourceTree = "<group>";
+		};
+		174BE1B09C0C7C1AD2962782 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				73BFDCB8143C82FB6163547E /* tap.mp3 */,
+				03B22FF31CE48E6C457E66DD /* win.mp3 */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		19D8FF5C6A4E0361A5A04529 /* GameplayKitParity */ = {
+			isa = PBXGroup;
+			children = (
+				252E7566355C37FCAAA9D637 /* Tests */,
+			);
+			path = GameplayKitParity;
+			sourceTree = "<group>";
+		};
+		252E7566355C37FCAAA9D637 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5B78475E2B82B38E5908F6E9 /* GKAgentParityTests.swift */,
+				32B8D3DF7C54470740322C93 /* GKCompositeBehaviorParityTests.swift */,
+				3FF3928EC00FDC527DB0E3FC /* GKCustomNodeClassParityTests.swift */,
+				B46728688C8338B1ACC88AAD /* GKEntityCopyParityTests.swift */,
+				580A26CDB4338C6EA38ACD92 /* GKGraphParityTests.swift */,
+				DC04B79F3949EE062ECE1BCF /* GKNoiseParityTests.swift */,
+				6BA3C78F90C80172B61309A2 /* GKNoiseTextureParityTests.swift */,
+				C2B28FF04402051060364215 /* GKNoiseTileMapParityTests.swift */,
+				CA9FA812A3A337B5C17E7929 /* GKObstacleGraphParityTests.swift */,
+				F1BA89099767DDA9C08CFE0D /* GKPhysicsObstacleParityTests.swift */,
+				B6038F9FDAE3EF08975E8A39 /* GKRandomParityTests.swift */,
+				1EADBD623B642EAC8FAC569D /* GKRTreeParityTests.swift */,
+				15A4B1C7A4B69CC1526BC78D /* GKSKBridgeParityTests.swift */,
+				6815B91C3FEEBD53304172B4 /* GKSphereObstacleParityTests.swift */,
+				C9F09DAECD229CD90CE907D4 /* GKStateMachineParityTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		269591EBEFECBF184EFDEDB0 /* TicTacToe */ = {
+			isa = PBXGroup;
+			children = (
+				5E9B6E0310E615E832D01DAD /* ContentView.swift */,
+				27183FDCF95623562E0C2741 /* TicTacToeApp.swift */,
+				C66AF083E9F6037A9FA5F5E7 /* Game */,
+				7E565F6F78BFB79227037F83 /* Resources */,
+				0F290A2F83D97AA27EBD1662 /* Scenes */,
+			);
+			path = TicTacToe;
+			sourceTree = "<group>";
+		};
+		3A3D584A54CBC71EDF8EBDBE /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				A13AFB3CCF0E8CF4532D8387 /* ParityAtlas.atlas */,
+				BBDFE8A7ADEEF82FDD61AE8A /* ParityHostApp.swift */,
+				423D3C78889DB0A69DE57258 /* ParityProbe.png */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		5D589E663C9A62E745E7FA27 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7B58F32345774E4B9660BA8F /* GameplayKit.framework */,
+				FF73A1A71459487A2945FC98 /* SpriteKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		7E565F6F78BFB79227037F83 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DDCE13A25607F0FE15417537 /* Assets.xcassets */,
+				86E7EA53D85625E1CE54B073 /* Localizable.xcstrings */,
+				174BE1B09C0C7C1AD2962782 /* Sounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		86AB1DE86FCD84FE28DADC9C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A73354CC61E7FA64558C5DC8 /* SKActionParityTests.swift */,
+				BC59BFF1C7324B60BBA01E3C /* SKActionTimingCurveParityTests.swift */,
+				6996D7438D8D25873B1F3208 /* SKActionTimingParityTests.swift */,
+				26AA88FFEDA0B75F126996A9 /* SKAudioPositionalParityTests.swift */,
+				E0FF115C36BCAD16BBB83B7B /* SKCameraParityTests.swift */,
+				28003053F254F9EA5D05C455 /* SKCollisionImpulseParityTests.swift */,
+				1C8A3531C9A3FCEAF25CE664 /* SKConstraintParityTests.swift */,
+				0CD93F783C5B2ACA30BAB89F /* SKCropNodeParityTests.swift */,
+				42D6FC6D176A36DCBB2CB3EF /* SKEffectNodeParityTests.swift */,
+				A8245CB467238F0A0577D0A5 /* SKEmitterParityTests.swift */,
+				AC487E2B6B5A23A3D134C4D5 /* SKFieldKindsParityTests.swift */,
+				459ED7A88F8E1DA4F59376C7 /* SKFieldParityTests.swift */,
+				447CAFDE510676FBEEB8EE38 /* SKFieldScaleParityTests.swift */,
+				9B5C464783B478FEE5F480C5 /* SKKeyframeSequenceParityTests.swift */,
+				CE51AFF95BFD08D635A6206F /* SKLabelAttributedTextParityTests.swift */,
+				E2ACDBEB1333CED475D11DC6 /* SKLabelColorParityTests.swift */,
+				AF85891F13D915A92C6C3AB3 /* SKLabelMultilineParityTests.swift */,
+				85561E418CAE0280FEEDE5AC /* SKNodeCopyParityTests.swift */,
+				3B5F96F061D6D28710B7A4EF /* SKNodeFocusParityTests.swift */,
+				73E03748AA8892618E17BD1F /* SKNodeHierarchyParityTests.swift */,
+				EC8A96FD54B635F728C4AFF5 /* SKNodePointQueryParityTests.swift */,
+				46A790FC45CC1883E3AD5C46 /* SKNodeSearchParityTests.swift */,
+				AC65B17D3A7FBE8135818A8A /* SKNoiseTextureParityTests.swift */,
+				683A9F6789306F05F5303CA3 /* SKPhysicsActionParityTests.swift */,
+				A51D29EA9F7C6B8CCB69A7E3 /* SKPhysicsAngularParityTests.swift */,
+				E95D271375470FECE5A0DAAE /* SKPhysicsBodyParityTests.swift */,
+				8DA2EEC318FEAA3670D3189A /* SKPhysicsCompoundParityTests.swift */,
+				140E334D9ED18FA2A6EA2A9B /* SKPhysicsJointParityTests.swift */,
+				98FDB564D01736673D7A09E8 /* SKPhysicsParityTestCase.swift */,
+				A372102F1BC050CE1277814B /* SKPhysicsQueryParityTests.swift */,
+				0BC785539EC81A81FF32BF9A /* SKPhysicsScaleParityTests.swift */,
+				ACF6B686EB5214B5A8AF7449 /* SKPhysicsTextureBodyParityTests.swift */,
+				E59B48BFE96DD49EC820B03D /* SKReachParityTests.swift */,
+				AFA6814D270C233C4EE866A9 /* SKRegionParityTests.swift */,
+				5417E097026F21753C0F0247 /* SKRenderPixelParityTests.swift */,
+				AB0D07F94EE8B46027ED85F8 /* SKSceneLifecycleParityTests.swift */,
+				86488332509FA40090402B70 /* SKShaderParityTests.swift */,
+				C013B25D3D170D3E5811FEE3 /* SKShapeNodeInitParityTests.swift */,
+				1194ABAC7B6186D70E42B81E /* SKShapeNodeStyleParityTests.swift */,
+				FDB942AA3A6D9CAD1E509816 /* SKSpriteBlendParityTests.swift */,
+				E08B1AF4267E8F264B3268BC /* SKSpriteSizeParityTests.swift */,
+				C1A8225255641317A14E44A6 /* SKTextureAtlasParityTests.swift */,
+				7AB75988D202FDC69EC34ED2 /* SKTextureDataParityTests.swift */,
+				7F675CE0AC18A7E14CCA1316 /* SKTextureNamedParityTests.swift */,
+				81A73BB71CBE238E0C7764B1 /* SKTextureVelocityFieldParityTests.swift */,
+				894E54DDFCCEA1C5C837D594 /* SKTileAutomapParityTests.swift */,
+				76A0CDF7159CBD5350926293 /* SKTileMapParityTests.swift */,
+				8334A28347CF1B65368FB847 /* SKTransitionParityTests.swift */,
+				E718010BD2AC7A621579C0D1 /* SKViewDebugOverlayParityTests.swift */,
+				C0790146F0C40299766AB6CD /* SKViewDelegateParityTests.swift */,
+				54354E411CE8A29F25D01E1B /* SKViewFrameRateParityTests.swift */,
+				BDCD19D034B196A3F78D12B9 /* SKViewPauseParityTests.swift */,
+				8702FFCBD088D652CC39A2B1 /* SKViewTextureParityTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A4DB59ECA06F2FA3AED5AF4E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0DBD1756E8D9124A967DDFA /* GameplayKitParityTests.xctest */,
+				6CAF0F7426C3D04F2D086CB1 /* SpriteKitParityHost.app */,
+				0A1810662CBE38FBA1CAFACC /* SpriteKitParityTests.xctest */,
+				9D7E596AD0EE76B0B3F197F1 /* SpriteKitParityUITests.xctest */,
+				8F394505B183A24C2007014F /* TicTacToe.app */,
+				543261ECCBB6FFA25BE282DA /* TicTacToeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A9C359DAB4FE79856994AC85 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				347281F0057617CB6C554F86 /* TicTacToeMarkComponent.swift */,
+				DFA95D532B75D863AF6DC3F8 /* TicTacToeMarkEntity.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		C66AF083E9F6037A9FA5F5E7 /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				E3C1EE08157DACC314B392AD /* TicTacToeBoard.swift */,
+				99B540D838B7AA2005430785 /* TicTacToeGameModel.swift */,
+				BE3552B78124F8A02219AA6B /* TicTacToeMatch.swift */,
+				6BFAC04CE7E5EA75DE40B150 /* TicTacToeMove.swift */,
+				0D80E2AEDEC022CD3F469426 /* TicTacToePlayer.swift */,
+				A9C359DAB4FE79856994AC85 /* Entities */,
+				0D648B30958D63081C9ACB84 /* States */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		E192BE7C3AFA73C8E00A7D98 /* SpriteKitParity */ = {
+			isa = PBXGroup;
+			children = (
+				3A3D584A54CBC71EDF8EBDBE /* Host */,
+				86AB1DE86FCD84FE28DADC9C /* Tests */,
+				EAD68AA99798C00C8D6FF19E /* UITests */,
+			);
+			path = SpriteKitParity;
+			sourceTree = "<group>";
+		};
+		E48315C56A710E3A88C7D978 = {
+			isa = PBXGroup;
+			children = (
+				19D8FF5C6A4E0361A5A04529 /* GameplayKitParity */,
+				E192BE7C3AFA73C8E00A7D98 /* SpriteKitParity */,
+				269591EBEFECBF184EFDEDB0 /* TicTacToe */,
+				EEF75A7A5989E6BF2F9EEDE8 /* TicTacToeTests */,
+				5D589E663C9A62E745E7FA27 /* Frameworks */,
+				A4DB59ECA06F2FA3AED5AF4E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EAD68AA99798C00C8D6FF19E /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				14B3E8F51A99A5D8982AF7BC /* SKNodeFocusParityUITests.swift */,
+				00CC7EBB7EB52D269B7751BD /* SKScenePressesParityUITests.swift */,
+				0FD6F4358C734B3066B1BFA9 /* SKTextureMipmapParityUITests.swift */,
+				F8B4D2282A8AD7422289BF58 /* SKTouchTapCountParityUITests.swift */,
+				9BA97B80B448D3C584B59E27 /* SKTransitionParityUITests.swift */,
+				B89F34B3B56977CD8C1A3F81 /* SKViewLifecycleParityUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		EEF75A7A5989E6BF2F9EEDE8 /* TicTacToeTests */ = {
+			isa = PBXGroup;
+			children = (
+				71EE03437CC26EC038D4FC70 /* GameScenePlaythroughTests.swift */,
+				767084C0525713618A6EEAC3 /* GKMonteCarloUnapplyCompatibilityTests.swift */,
+				450F612B1AA82CC46C2AAB46 /* TicTacToeBoardTests.swift */,
+				10E0859E5DA7E389123B0A1A /* TicTacToeGameModelTests.swift */,
+				24FBF29FF27F06565323EA76 /* TicTacToeHardStrategistParityTests.swift */,
+				551CE0C21388F5EF0F5C9906 /* TicTacToeHardStrategistTests.swift */,
+			);
+			path = TicTacToeTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		05A037E299B3F962DAFB3EBC /* SpriteKitParityHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ACF03FC9096196E00D36A4D5 /* Build configuration list for PBXNativeTarget "SpriteKitParityHost" */;
+			buildPhases = (
+				56B88915262ACECB481A1F02 /* Sources */,
+				707719872431CEEB9995EE72 /* Resources */,
+				04549D01B3AC3931C4D5663B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpriteKitParityHost;
+			packageProductDependencies = (
+			);
+			productName = SpriteKitParityHost;
+			productReference = 6CAF0F7426C3D04F2D086CB1 /* SpriteKitParityHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5509608B1844B436AB32742F /* GameplayKitParityTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6812A2FB31DC02A985610CF /* Build configuration list for PBXNativeTarget "GameplayKitParityTests" */;
+			buildPhases = (
+				FF0BE509FD7256762A490F5C /* Sources */,
+				75BA0B3539DB1E60F4367610 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GameplayKitParityTests;
+			packageProductDependencies = (
+			);
+			productName = GameplayKitParityTests;
+			productReference = B0DBD1756E8D9124A967DDFA /* GameplayKitParityTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7259845A4E3035F97D651FEE /* SpriteKitParityTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9B3305F788D70CAFCB21EAA /* Build configuration list for PBXNativeTarget "SpriteKitParityTests" */;
+			buildPhases = (
+				1F6D858AEE70411259242A15 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C4602413C1377E33A9488F87 /* PBXTargetDependency */,
+			);
+			name = SpriteKitParityTests;
+			packageProductDependencies = (
+			);
+			productName = SpriteKitParityTests;
+			productReference = 0A1810662CBE38FBA1CAFACC /* SpriteKitParityTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7D4FF98E1FC5D589ABB0C721 /* TicTacToe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 707D2CF78CB05A57F16223A3 /* Build configuration list for PBXNativeTarget "TicTacToe" */;
+			buildPhases = (
+				F664E72F919B5C514EA16EF1 /* Sources */,
+				C57CEFE21E7C69279DB9A5D4 /* Resources */,
+				45CD024939CBB633EAD16C15 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TicTacToe;
+			packageProductDependencies = (
+			);
+			productName = TicTacToe;
+			productReference = 8F394505B183A24C2007014F /* TicTacToe.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9E5E8113CF34F14DF074A8B9 /* SpriteKitParityUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FDE9C74BDF813B2BD1183066 /* Build configuration list for PBXNativeTarget "SpriteKitParityUITests" */;
+			buildPhases = (
+				1FB8878CB79E63AAFFB91CA6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5B8F7786BC222762E0FB4EE0 /* PBXTargetDependency */,
+			);
+			name = SpriteKitParityUITests;
+			packageProductDependencies = (
+			);
+			productName = SpriteKitParityUITests;
+			productReference = 9D7E596AD0EE76B0B3F197F1 /* SpriteKitParityUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		EF90DA10205412C68CA050F9 /* TicTacToeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 62CF6E202C760F5C72830594 /* Build configuration list for PBXNativeTarget "TicTacToeTests" */;
+			buildPhases = (
+				E1251463E8C30DD167724DD8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				480B4A740076DB2A350A091D /* PBXTargetDependency */,
+			);
+			name = TicTacToeTests;
+			packageProductDependencies = (
+			);
+			productName = TicTacToeTests;
+			productReference = 543261ECCBB6FFA25BE282DA /* TicTacToeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5D387E305A5A1BD82E06155C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					9E5E8113CF34F14DF074A8B9 = {
+						TestTargetID = 05A037E299B3F962DAFB3EBC;
+					};
+				};
+			};
+			buildConfigurationList = 76457DD40CB1D59F1EECA485 /* Build configuration list for PBXProject "TicTacToe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ja,
+			);
+			mainGroup = E48315C56A710E3A88C7D978;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A4DB59ECA06F2FA3AED5AF4E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7D4FF98E1FC5D589ABB0C721 /* TicTacToe */,
+				EF90DA10205412C68CA050F9 /* TicTacToeTests */,
+				05A037E299B3F962DAFB3EBC /* SpriteKitParityHost */,
+				7259845A4E3035F97D651FEE /* SpriteKitParityTests */,
+				9E5E8113CF34F14DF074A8B9 /* SpriteKitParityUITests */,
+				5509608B1844B436AB32742F /* GameplayKitParityTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		707719872431CEEB9995EE72 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FBDAF56B42F03A69AEFF6C5 /* ParityAtlas.atlas in Resources */,
+				ACA6342E083D00775E3903D1 /* ParityProbe.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C57CEFE21E7C69279DB9A5D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CCB200C75C464AB7342DB604 /* Assets.xcassets in Resources */,
+				14309156E2F4894F6BE38301 /* Localizable.xcstrings in Resources */,
+				71482F4015CE759EC6089A61 /* tap.mp3 in Resources */,
+				899B0B14AE832A1C47A478BF /* win.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1F6D858AEE70411259242A15 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B6ADB1B34686AA258516E62 /* SKActionParityTests.swift in Sources */,
+				A74510A07F77EDEB46CF97E6 /* SKActionTimingCurveParityTests.swift in Sources */,
+				20A0DE627A177618863F3DF8 /* SKActionTimingParityTests.swift in Sources */,
+				80976B34FFE13B22B17C0C64 /* SKAudioPositionalParityTests.swift in Sources */,
+				1DECFDE4ED09A902FAA63F10 /* SKCameraParityTests.swift in Sources */,
+				5A0C83D99FA852C45A7D3455 /* SKCollisionImpulseParityTests.swift in Sources */,
+				D96C325C44B81D90CE785325 /* SKConstraintParityTests.swift in Sources */,
+				58C920EB13F6790C7EC6E717 /* SKCropNodeParityTests.swift in Sources */,
+				D4517F0440A548025993A1DE /* SKEffectNodeParityTests.swift in Sources */,
+				060E257BF909425AAC79F23B /* SKEmitterParityTests.swift in Sources */,
+				00916D8F9BADE434F0F78F60 /* SKFieldKindsParityTests.swift in Sources */,
+				897D79483E09D8559EA4FAEE /* SKFieldParityTests.swift in Sources */,
+				7AA180D33B9568D72AD7506A /* SKFieldScaleParityTests.swift in Sources */,
+				C173DCCDCA34C590FA59AB6D /* SKKeyframeSequenceParityTests.swift in Sources */,
+				D6A42010B916BA2067BB0C98 /* SKLabelAttributedTextParityTests.swift in Sources */,
+				CFA87499BC600AFFCB8B0A06 /* SKLabelColorParityTests.swift in Sources */,
+				04A4E30ED356BF27ACA2886F /* SKLabelMultilineParityTests.swift in Sources */,
+				463F03E06A9225BDAB9F6E75 /* SKNodeCopyParityTests.swift in Sources */,
+				78076D1E771BF14A3EAA44A9 /* SKNodeFocusParityTests.swift in Sources */,
+				CFE3EBC843ACD7E53852D773 /* SKNodeHierarchyParityTests.swift in Sources */,
+				E278D98CE8C673C94FC01C77 /* SKNodePointQueryParityTests.swift in Sources */,
+				EFE8C790FAFAD06377713E7F /* SKNodeSearchParityTests.swift in Sources */,
+				F8313E7A8877B4A44849FD56 /* SKNoiseTextureParityTests.swift in Sources */,
+				6665F37D1DA388B071179A2A /* SKPhysicsActionParityTests.swift in Sources */,
+				7A2DDB3B1BAC3C90C8630B1C /* SKPhysicsAngularParityTests.swift in Sources */,
+				F99022B978A50786FF04BA36 /* SKPhysicsBodyParityTests.swift in Sources */,
+				3430BEA36903F6035128E24F /* SKPhysicsCompoundParityTests.swift in Sources */,
+				2AB03ED39992A0896934E57D /* SKPhysicsJointParityTests.swift in Sources */,
+				A259203494EBF884DA112E7C /* SKPhysicsParityTestCase.swift in Sources */,
+				4D17A197966EED4E2545414E /* SKPhysicsQueryParityTests.swift in Sources */,
+				2A0E500DF5A84BBEF4F08857 /* SKPhysicsScaleParityTests.swift in Sources */,
+				204E5A337D0827DD7C1EB3E3 /* SKPhysicsTextureBodyParityTests.swift in Sources */,
+				7D6890ED12D04F41A8E9AD42 /* SKReachParityTests.swift in Sources */,
+				B0F09AE381B31965F602EC43 /* SKRegionParityTests.swift in Sources */,
+				AD590AAA9C11247453468F50 /* SKRenderPixelParityTests.swift in Sources */,
+				E841EEF59231C672321F80CF /* SKSceneLifecycleParityTests.swift in Sources */,
+				01A7D3891695FB3385862D07 /* SKShaderParityTests.swift in Sources */,
+				4138E63AA4D3B5A0668B2C8F /* SKShapeNodeInitParityTests.swift in Sources */,
+				749DE58CF843F1C803C065CA /* SKShapeNodeStyleParityTests.swift in Sources */,
+				4D77777CB94DFF8E66A81CE2 /* SKSpriteBlendParityTests.swift in Sources */,
+				1E374A3CFB70926B5419BD4C /* SKSpriteSizeParityTests.swift in Sources */,
+				82D024A006BEE4FCBFBE92C0 /* SKTextureAtlasParityTests.swift in Sources */,
+				B46B70BFDBC7839189D76A4B /* SKTextureDataParityTests.swift in Sources */,
+				47176D784D3785CB4293983F /* SKTextureNamedParityTests.swift in Sources */,
+				073776E7213C757643BCA5F1 /* SKTextureVelocityFieldParityTests.swift in Sources */,
+				078DEEF081476D77DEA74A85 /* SKTileAutomapParityTests.swift in Sources */,
+				F70E0262CE1A6AFB5F47D59B /* SKTileMapParityTests.swift in Sources */,
+				B75EE259C4D227FC0F27B824 /* SKTransitionParityTests.swift in Sources */,
+				CFCF32C03302BFFE7B6B1BCB /* SKViewDebugOverlayParityTests.swift in Sources */,
+				436E58CC3950342D7371AD2A /* SKViewDelegateParityTests.swift in Sources */,
+				A31FB7A2031F4143C6F54443 /* SKViewFrameRateParityTests.swift in Sources */,
+				2C6F743778F39D89CE66FAA4 /* SKViewPauseParityTests.swift in Sources */,
+				250988AB09C68DBFDEF81653 /* SKViewTextureParityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1FB8878CB79E63AAFFB91CA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D47159803E33F68E31327C3D /* SKNodeFocusParityUITests.swift in Sources */,
+				24588D485B0D5062B1805E24 /* SKScenePressesParityUITests.swift in Sources */,
+				94C259EC7464EA4712582709 /* SKTextureMipmapParityUITests.swift in Sources */,
+				F9449645642116902E7199F4 /* SKTouchTapCountParityUITests.swift in Sources */,
+				C6A6636D92D30FD6876D7A40 /* SKTransitionParityUITests.swift in Sources */,
+				F8CEE118E60C40BC514B9BF0 /* SKViewLifecycleParityUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56B88915262ACECB481A1F02 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A45C47D476075CE62F742F9A /* ParityHostApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1251463E8C30DD167724DD8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4947F9002103F1DAFF8C0EE5 /* GKMonteCarloUnapplyCompatibilityTests.swift in Sources */,
+				C763272B571696BA804B0BF6 /* GameScenePlaythroughTests.swift in Sources */,
+				127BA6C817366DD44AE80793 /* TicTacToeBoardTests.swift in Sources */,
+				9B7661BD3311E2A55B4DFBD9 /* TicTacToeGameModelTests.swift in Sources */,
+				153D8EC5AB42DB3428E9049E /* TicTacToeHardStrategistParityTests.swift in Sources */,
+				CAA1777D8292A93DBDF769C9 /* TicTacToeHardStrategistTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F664E72F919B5C514EA16EF1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5FC0C6D8E22118E4F04CE54D /* AITurnState.swift in Sources */,
+				9F14DDA3816FB595D2FAE561 /* CellNode.swift in Sources */,
+				B74A47ED93F6C2E547AD8B5D /* ContentView.swift in Sources */,
+				24E5D248C6B8B32D20DAC793 /* GameOverState.swift in Sources */,
+				3CD1C2ABCD9B6C3DF346A26E /* GameScene.swift in Sources */,
+				5DA956EA9895B51B86154D77 /* HumanTurnState.swift in Sources */,
+				EB5DF8E9CB7EB81F04DF52FD /* MenuScene.swift in Sources */,
+				FCBBA59165C499FF88A5E6EB /* Score.swift in Sources */,
+				F7B19D1504FE26152701F9D0 /* Strings.swift in Sources */,
+				25262405C7AA219C37FD16FF /* TicTacToeApp.swift in Sources */,
+				DB4E775A67F12256EC92A21A /* TicTacToeBoard.swift in Sources */,
+				C84D3CF64A73DE800145554E /* TicTacToeGameModel.swift in Sources */,
+				AFA196D2F2D3C6FE21231E70 /* TicTacToeMarkComponent.swift in Sources */,
+				FF4C1EE903942E559D280E42 /* TicTacToeMarkEntity.swift in Sources */,
+				269C9521C233BB2EE5647912 /* TicTacToeMatch.swift in Sources */,
+				01B3021E366A0D7FB61829D2 /* TicTacToeMove.swift in Sources */,
+				573B8EBC6F253A00C00548B8 /* TicTacToePlayer.swift in Sources */,
+				6E2584D340BE71CDF65E6E14 /* TurnBeginState.swift in Sources */,
+				E657E8DD845AF783C9247A3D /* TurnEndState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF0BE509FD7256762A490F5C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6D11AF1488866D9118BA628 /* GKAgentParityTests.swift in Sources */,
+				9AB0BE7601DFA3027C3B3C77 /* GKCompositeBehaviorParityTests.swift in Sources */,
+				0CDCA30504BFD4EA00C170EF /* GKCustomNodeClassParityTests.swift in Sources */,
+				2A03F629DB11D136E6256C4F /* GKEntityCopyParityTests.swift in Sources */,
+				A2621176142539991F1C636A /* GKGraphParityTests.swift in Sources */,
+				42FE19845B6AF6BAD3365578 /* GKNoiseParityTests.swift in Sources */,
+				1D0555B3ED26DB3E931E89B9 /* GKNoiseTextureParityTests.swift in Sources */,
+				468A30E37BC7832D582302B6 /* GKNoiseTileMapParityTests.swift in Sources */,
+				B6F1F3DC7667C032C871708E /* GKObstacleGraphParityTests.swift in Sources */,
+				A2297FBA2BD104426A1A4009 /* GKPhysicsObstacleParityTests.swift in Sources */,
+				DC0F399E5DCA2EDD2633BAE5 /* GKRTreeParityTests.swift in Sources */,
+				3A158268B2CD9F56D39526C9 /* GKRandomParityTests.swift in Sources */,
+				5B26A235591B6BCCD046D488 /* GKSKBridgeParityTests.swift in Sources */,
+				F0AA403943B23AB8567D2E4A /* GKSphereObstacleParityTests.swift in Sources */,
+				9FB9D009906CB0BACC02D24D /* GKStateMachineParityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		480B4A740076DB2A350A091D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D4FF98E1FC5D589ABB0C721 /* TicTacToe */;
+			targetProxy = 715B5AC3CB1CB6619FD1150A /* PBXContainerItemProxy */;
+		};
+		5B8F7786BC222762E0FB4EE0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05A037E299B3F962DAFB3EBC /* SpriteKitParityHost */;
+			targetProxy = 5BA416E99C3BBBE921D9EEEF /* PBXContainerItemProxy */;
+		};
+		C4602413C1377E33A9488F87 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05A037E299B3F962DAFB3EBC /* SpriteKitParityHost */;
+			targetProxy = 484A26F438755FB82A9DC37C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		08BDD8D611C1180FC61E2D79 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Generated/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.tictactoe;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0DFC60C30A2784ED9079F9B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.tictactoe.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TicTacToe.app/TicTacToe";
+			};
+			name = Release;
+		};
+		4A0F1165BA79506EC0AD4A00 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Generated/SpriteKitParityHost-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.spritekitparity;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+			};
+			name = Debug;
+		};
+		4CB44364F2AD583B2799617F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.spritekitparity.uitests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TEST_TARGET_NAME = SpriteKitParityHost;
+			};
+			name = Release;
+		};
+		51D0CD5B2F7F4F0409F4E998 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		5BF74AD80EE7468E49E03DF5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.gameplaykitparity.tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+			};
+			name = Release;
+		};
+		9D6B40723E729753DBF44E39 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.tictactoe.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TicTacToe.app/TicTacToe";
+			};
+			name = Debug;
+		};
+		9D798202BB77D9D96B53EBC6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Generated/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.tictactoe;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9ED1125E57913C2C8AEDF6E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.gameplaykitparity.tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+			};
+			name = Debug;
+		};
+		B3523F35FD59D3E5C2A7B96B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Generated/SpriteKitParityHost-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.spritekitparity;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+			};
+			name = Release;
+		};
+		B3EDC33176850C5DB6871AB0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.spritekitparity.tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpriteKitParityHost.app/SpriteKitParityHost";
+			};
+			name = Release;
+		};
+		D388730AEB74B8AAD69D29DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.spritekitparity.uitests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TEST_TARGET_NAME = SpriteKitParityHost;
+			};
+			name = Debug;
+		};
+		E3B6D7F534917ED159FF3BB5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		EBCB7C8A184179B19F8B96CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = jp.co.bitz.spritekitparity.tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpriteKitParityHost.app/SpriteKitParityHost";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		62CF6E202C760F5C72830594 /* Build configuration list for PBXNativeTarget "TicTacToeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D6B40723E729753DBF44E39 /* Debug */,
+				0DFC60C30A2784ED9079F9B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		707D2CF78CB05A57F16223A3 /* Build configuration list for PBXNativeTarget "TicTacToe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				08BDD8D611C1180FC61E2D79 /* Debug */,
+				9D798202BB77D9D96B53EBC6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		76457DD40CB1D59F1EECA485 /* Build configuration list for PBXProject "TicTacToe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51D0CD5B2F7F4F0409F4E998 /* Debug */,
+				E3B6D7F534917ED159FF3BB5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ACF03FC9096196E00D36A4D5 /* Build configuration list for PBXNativeTarget "SpriteKitParityHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A0F1165BA79506EC0AD4A00 /* Debug */,
+				B3523F35FD59D3E5C2A7B96B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D6812A2FB31DC02A985610CF /* Build configuration list for PBXNativeTarget "GameplayKitParityTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9ED1125E57913C2C8AEDF6E5 /* Debug */,
+				5BF74AD80EE7468E49E03DF5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D9B3305F788D70CAFCB21EAA /* Build configuration list for PBXNativeTarget "SpriteKitParityTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EBCB7C8A184179B19F8B96CB /* Debug */,
+				B3EDC33176850C5DB6871AB0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FDE9C74BDF813B2BD1183066 /* Build configuration list for PBXNativeTarget "SpriteKitParityUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D388730AEB74B8AAD69D29DC /* Debug */,
+				4CB44364F2AD583B2799617F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5D387E305A5A1BD82E06155C /* Project object */;
+}
