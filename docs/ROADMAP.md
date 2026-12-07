@@ -1032,6 +1032,11 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       (for example `SKShapeNode.points(...)` with its first point repeated at the end), as Apple
       does; it had been dropped as if the path were closed. Found while drawing the texture
       obstacles above; checked on an Android emulator.
+- [x] This P2/P3 work shipped as the `0.5.0` releases of all three libraries (`bitzgroup/GKSKBridge`
+      skipping `0.4.0` to share the number). Their parity plans now hold only out-of-scope items,
+      and `bitzgroup/GKSKBridge`'s, being empty, is removed. This repo was released alongside as
+      `v0.5.0`, numbered to match, with its submodules pinned to the three `0.5.0` tags; both apps
+      report version `0.5.0`.
 
 ## Explicitly out of scope
 
