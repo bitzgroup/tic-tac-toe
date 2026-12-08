@@ -479,10 +479,12 @@ final class SKTransformNodeParityTests: XCTestCase {
         inner.xScale = 0.5
         inner.position = CGPoint(x: 10, y: 5)
         let n = matrix(0, .pi / 6, 0)
-        let p = [n[0][0] * 80 * 0.5 + 10, n[1][0] * 80 + 5, n[2][0] * 80]
+        let p: [Double] = [n[0][0] * 80 * 0.5 + 10, n[1][0] * 80 + 5, n[2][0] * 80]
         let point = scene.convert(CGPoint(x: 80, y: 0), from: sprite)
-        XCTAssertEqual(point.x, 100 + (0..<3).reduce(0) { $0 + n[0][$1] * p[$1] }, accuracy: 1e-3)
-        XCTAssertEqual(point.y, 100 + (0..<3).reduce(0) { $0 + n[1][$1] * p[$1] }, accuracy: 1e-3)
+        let x: Double = n[0][0] * p[0] + n[0][1] * p[1] + n[0][2] * p[2]
+        let y: Double = n[1][0] * p[0] + n[1][1] * p[1] + n[1][2] * p[2]
+        XCTAssertEqual(point.x, 100 + x, accuracy: 1e-3)
+        XCTAssertEqual(point.y, 100 + y, accuracy: 1e-3)
     }
 
     func testZPositionOnlyOrdersDrawingAndIsNotDepth() {
