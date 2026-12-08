@@ -1064,10 +1064,24 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
         grid as captured at start, and a warp action run on its own never calls its completion.
 
       The port implements this model, along with the warp actions. Its deviations are listed in
-      its `docs/API_COMPATIBILITY.md`, under "Warping": it does call that completion, and `centerRect` doesn't apply to a warped
-      sprite. Checked on
-      an Android emulator by redrawing the probes' cases and reading the pixels back: all 65001
-      checks matched.
+      its `docs/API_COMPATIBILITY.md`, under "Warping": it does call that completion, and
+      `centerRect` doesn't apply to a warped sprite. Checked on an Android emulator by redrawing
+      the probes' cases and reading the pixels back: all 65001 checks matched.
+- [x] `bitzgroup/SpriteKit` adds `SKTransformNode`, which its parity plan had left out of scope.
+      The new `SKTransformNodeParityTests` (25 tests, on iOS and tvOS simulators) record Apple's 3D
+      transform node by reading projected sprites' pixels back and converting points:
+      - the rotation is `Rz(z) · Ry(y) · Rx(x)` from the three angles, and children are projected
+        orthographically through its transpose, so `zRotation` alone turns them clockwise;
+      - the rotate actions turn a separate, hidden 2D rotation without changing `zRotation`;
+      - nested transform nodes compose in 3D, through any nodes in between;
+      - Apple's matrix differs from the transposed rotation in one entry, computed from the
+        quaternion as `2w(x − y)` instead of `2(xz − wy)`, which stretches some nested rotations
+        and keeps converting a point into the subtree from undoing converting it out.
+
+      The port implements this model, Apple's matrix entry included, giving `SKNode` an internal
+      2D rotation that actions, constraints, physics and inverse kinematics turn. It's described in
+      its `docs/API_COMPATIBILITY.md`, under "3D transforms". Checked on an Android emulator by
+      redrawing 13 of the probes' cases and reading the pixels back: all 32500 checks matched.
 
 ## Explicitly out of scope
 
