@@ -1052,6 +1052,22 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       pixels back: 6614 of 6616 checks matched within the probes' tolerances. The two misses are a
       flat normal texture coming out one step away from no normal texture, where Apple's values are
       identical.
+- [x] `bitzgroup/SpriteKit` adds `SKWarpGeometry`, which its parity plan had left out of scope.
+      The new `SKWarpGeometryParityTests` (27 tests, on iOS and tvOS simulators) record Apple's
+      warping by reading warped sprites' pixels back:
+      - a grid's positions are in the unit square of the node's frame, whatever its anchor point;
+      - each cell is drawn as a bilinear mesh, cut in halves up to `subdivisionLevels` times until
+        it bends less than 1.5 scene points, with no smoothing across cells;
+      - a warped sprite's frame and hit testing follow its destination positions, but an effect
+        node's frames ignore its warp;
+      - `warp(to:duration:)` and `animate(withWarps:times:restore:)` interpolate from the node's
+        grid as captured at start, and a warp action run on its own never calls its completion.
+
+      The port implements this model, along with the warp actions. Its deviations are listed in
+      its `docs/API_COMPATIBILITY.md`, under "Warping": it does call that completion, and `centerRect` doesn't apply to a warped
+      sprite. Checked on
+      an Android emulator by redrawing the probes' cases and reading the pixels back: all 65001
+      checks matched.
 
 ## Explicitly out of scope
 
