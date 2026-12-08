@@ -517,6 +517,60 @@ final class SKTransformNodeParityTests: SKViewParityTestCase {
         XCTAssertEqual(actual.y, expected.1, accuracy: 1e-3)
     }
 
+    /// A point leaving one transform node's subtree for another's keeps its `z`: it goes through
+    /// the first node's matrix and then the inverse of the second's, without dropping `z` in
+    /// the scene's space in between.
+    func testPointsConvertedAcrossSubtreesKeepTheirDepth() {
+        let a = SKTransformNode()
+        a.position = CGPoint(x: 100, y: 100)
+        a.xRotation = 0.4
+        a.yRotation = 0.6
+        let b = SKTransformNode()
+        b.position = CGPoint(x: 50, y: 60)
+        b.xRotation = 0.5
+        b.yRotation = 0.4
+        scene.addChild(a)
+        scene.addChild(b)
+        let p = [30.0, 20.0, 0.0]
+        let n = matrix(0.4, 0.6, 0)
+        let lifted = (0..<3).map { r in n[r][0] * p[0] + n[r][1] * p[1] } as [Double]
+        let q = [lifted[0] + 50, lifted[1] + 40, lifted[2]]
+        let inverse = Model.inverse(matrix(0.5, 0.4, 0))
+        let x: Double = inverse[0][0] * q[0] + inverse[0][1] * q[1] + inverse[0][2] * q[2]
+        let y: Double = inverse[1][0] * q[0] + inverse[1][1] * q[1] + inverse[1][2] * q[2]
+        let actual = b.convert(CGPoint(x: 30, y: 20), from: a)
+        XCTAssertEqual(actual.x, x, accuracy: 1e-3)
+        XCTAssertEqual(actual.y, y, accuracy: 1e-3)
+        XCTAssertGreaterThan(abs(lifted[2]), 1, "the point has depth to keep")
+    }
+
+    /// `move(toParent:)` carries the position the way `convert` does, through nested transform
+    /// nodes and across subtrees.
+    func testMovingANodeCarriesItsPositionLikeConverting() {
+        let between = SKNode()
+        between.position = CGPoint(x: 10, y: 5)
+        between.xScale = 0.5
+        let (outer, inner, _) = nest((.pi / 3, 0, 0), (0, .pi / 4, 0.3), between: between)
+        inner.position = CGPoint(x: 20, y: 0)
+        let other = SKTransformNode()
+        other.position = CGPoint(x: 50, y: 60)
+        other.xRotation = 0.5
+        other.yRotation = 0.4
+        scene.addChild(other)
+        for (from, to) in [(inner, scene!), (scene!, inner), (inner, other), (between, outer), (other, between)] as [(SKNode, SKNode)] {
+            let node = SKNode()
+            node.position = CGPoint(x: 30, y: 20)
+            node.zRotation = 0.2
+            from.addChild(node)
+            let expected = to.convert(node.position, from: from)
+            node.move(toParent: to)
+            XCTAssertTrue(node.parent === to)
+            XCTAssertEqual(node.position.x, expected.x, accuracy: 1e-3)
+            XCTAssertEqual(node.position.y, expected.y, accuracy: 1e-3)
+            XCTAssertEqual(node.zRotation, 0.2, accuracy: 1e-6)
+        }
+    }
+
     func testHitTestingFollowsTheProjection() {
         place(0, .pi / 3)
         XCTAssertTrue(scene.atPoint(CGPoint(x: 139, y: 100)) is SKSpriteNode)
