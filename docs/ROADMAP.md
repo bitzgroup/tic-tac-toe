@@ -1082,6 +1082,15 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       2D rotation that actions, constraints, physics and inverse kinematics turn. It's described in
       its `docs/API_COMPATIBILITY.md`, under "3D transforms". Checked on an Android emulator by
       redrawing 13 of the probes' cases and reading the pixels back: all 32500 checks matched.
+- [x] A refactoring pass found that `bitzgroup/SpriteKit`'s `moveToParent` and point conversions
+      went wrong around nested transform nodes. Two more `SKTransformNodeParityTests` (27 tests in
+      all) record that:
+      - converting a point from one transform node's subtree into another's keeps its `z` in
+        between;
+      - `move(toParent:)` puts a node where `convert` would, through nested transform nodes and
+        across subtrees.
+
+      The port now carries such points and positions in 3D through both chains, as Apple does.
 
 ## Explicitly out of scope
 
