@@ -55,30 +55,10 @@ private final class UpdateOnlyDelegate: NSObject, SKSceneDelegate {
 
 /// Records Apple's `SKScene.sceneDidLoad()` and `SKSceneDelegate` behavior — what
 /// bitzgroup/SpriteKit's `PARITY_GAP_PLAN.md` S1/S2 mirror.
-final class SKSceneLifecycleParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
+final class SKSceneLifecycleParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 400 }
+    override func makeScene(size: CGSize) -> SKScene? { nil }
 
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        super.tearDown()
-    }
-
-    private func runFrames(_ seconds: Double = 0.3) {
-        let done = expectation(description: "frames")
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { done.fulfill() }
-        wait(for: [done], timeout: seconds + 2)
-    }
 
     /// The callbacks of the first complete frame in [log] (from an `update` or `delegate.update` up
     /// to and including the last `didFinishUpdate` entry before the next frame starts).
@@ -127,7 +107,7 @@ final class SKSceneLifecycleParityTests: XCTestCase {
     func testFrameCallbacksRunInThisOrder() {
         let scene = LoggingScene(size: view.bounds.size)
         view.presentScene(scene)
-        runFrames()
+        runFrames(0.3)
         XCTAssertEqual(
             firstFrame(scene.log),
             ["update", "didEvaluateActions", "didSimulatePhysics", "didApplyConstraints", "didFinishUpdate"],
@@ -142,7 +122,7 @@ final class SKSceneLifecycleParityTests: XCTestCase {
         delegate.scene = scene
         scene.delegate = delegate
         view.presentScene(scene)
-        runFrames()
+        runFrames(0.3)
         XCTAssertEqual(
             firstFrame(scene.log),
             [
@@ -162,7 +142,7 @@ final class SKSceneLifecycleParityTests: XCTestCase {
         delegate.scene = scene
         scene.delegate = delegate
         view.presentScene(scene)
-        runFrames()
+        runFrames(0.3)
         XCTAssertEqual(
             firstFrame(scene.log),
             ["delegate.update", "didEvaluateActions", "didSimulatePhysics", "didApplyConstraints", "didFinishUpdate"],
@@ -173,13 +153,13 @@ final class SKSceneLifecycleParityTests: XCTestCase {
     func testTheDelegateIsPassedTheSceneAndTheSameKindOfTimestamp() {
         let scene = LoggingScene(size: view.bounds.size)
         view.presentScene(scene)
-        runFrames()
+        runFrames(0.3)
         let sceneTime = scene.updateTimes.last ?? 0
 
         let delegate = LoggingDelegate()
         delegate.scene = scene
         scene.delegate = delegate
-        runFrames()
+        runFrames(0.3)
         XCTAssertTrue(delegate.scenesSeen.allSatisfy { $0 === scene })
         // Same clock as the scene's own update(_:) — monotonically continuing, not reset to 0.
         XCTAssertGreaterThan(delegate.updateTimes.first ?? 0, sceneTime)
@@ -193,7 +173,7 @@ final class SKSceneLifecycleParityTests: XCTestCase {
         view.presentScene(scene)
         scene.isPaused = true
         scene.log.removeAll()
-        runFrames()
+        runFrames(0.3)
         XCTAssertEqual(scene.log, [])
     }
 
@@ -213,10 +193,10 @@ final class SKSceneLifecycleParityTests: XCTestCase {
         delegate.scene = scene
         scene.delegate = delegate
         view.presentScene(scene)
-        runFrames()
+        runFrames(0.3)
         scene.delegate = nil
         scene.log.removeAll()
-        runFrames()
+        runFrames(0.3)
         XCTAssertEqual(
             firstFrame(scene.log),
             ["update", "didEvaluateActions", "didSimulatePhysics", "didApplyConstraints", "didFinishUpdate"],

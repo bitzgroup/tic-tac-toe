@@ -5,10 +5,9 @@ import XCTest
 /// Records how Apple's `SKAudioNode` sounds by its position relative to `SKScene.listener`, which
 /// bitzgroup/SpriteKit mirrors (PARITY_GAP_PLAN.md U1). Each test plays a 440 Hz tone of amplitude
 /// 0.5 from a generated file and measures the scene's audio engine output on each channel.
-final class SKAudioPositionalParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
+final class SKAudioPositionalParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 400 }
+
     private static var toneURL: URL = {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tone.caf")
         let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!
@@ -23,24 +22,6 @@ final class SKAudioPositionalParityTests: XCTestCase {
         try! file.write(from: buffer)
         return url
     }()
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: CGSize(width: 400, height: 400))
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
 
     private func frames(_ seconds: TimeInterval = 0.3) {
         RunLoop.main.run(until: Date().addingTimeInterval(seconds))

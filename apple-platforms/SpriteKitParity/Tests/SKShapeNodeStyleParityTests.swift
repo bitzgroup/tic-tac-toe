@@ -4,29 +4,7 @@ import XCTest
 /// Records Apple's `SKShapeNode` `isAntialiased` (and the antialiased outline's edge profile), `glowWidth`,
 /// `blendMode`, `lineLength` and the stroke's share of `frame`, which bitzgroup/SpriteKit mirrors. Pixel tests render with `SKView.texture(from:)`
 /// and read back premultiplied RGBA (0–255).
-final class SKShapeNodeStyleParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
+final class SKShapeNodeStyleParityTests: SKViewParityTestCase {
     private func pixels(_ node: SKNode) -> (pixels: [UInt8], width: Int, height: Int) {
         scene.addChild(node)
         defer { node.removeFromParent() }

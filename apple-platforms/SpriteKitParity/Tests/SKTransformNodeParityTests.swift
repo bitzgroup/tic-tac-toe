@@ -27,29 +27,11 @@ import XCTest
 /// Rendering tests draw a 256×256 gradient texture (red = column, green = row from the bottom),
 /// with nearest filtering, over a black background, and read the pixels back with
 /// `SKView.texture(from:)`, so each pixel says which texel it shows.
-final class SKTransformNodeParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
+final class SKTransformNodeParityTests: SKViewParityTestCase {
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: CGSize(width: 200, height: 200))
         scene.scaleMode = .fill
         scene.backgroundColor = .black
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
     }
 
     // MARK: - Rotation
@@ -224,21 +206,6 @@ final class SKTransformNodeParityTests: XCTestCase {
 
     // MARK: - Rendering
 
-    private func gradient() -> SKTexture {
-        var bytes = [UInt8](repeating: 0, count: 256 * 256 * 4)
-        for y in 0..<256 {
-            for x in 0..<256 {
-                let i = (y * 256 + x) * 4
-                bytes[i] = UInt8(x)
-                bytes[i + 1] = UInt8(y)
-                bytes[i + 3] = 255
-            }
-        }
-        let texture = SKTexture(data: Data(bytes), size: CGSize(width: 256, height: 256))
-        texture.filteringMode = .nearest
-        return texture
-    }
-
     /// A transform node at the scene's center holding a 160×160 gradient sprite at [offset].
     @discardableResult
     private func place(
@@ -250,7 +217,7 @@ final class SKTransformNodeParityTests: XCTestCase {
         node.xRotation = x
         node.yRotation = y
         node.zRotation = z
-        let sprite = SKSpriteNode(texture: gradient(), size: CGSize(width: 160, height: 160))
+        let sprite = SKSpriteNode(texture: gradientTexture(), size: CGSize(width: 160, height: 160))
         sprite.position = offset
         node.addChild(sprite)
         scene.addChild(node)
@@ -258,33 +225,7 @@ final class SKTransformNodeParityTests: XCTestCase {
     }
 
     /// A rendered scene's pixels: red, green, 0–255.
-    private struct Image {
-        let width, height: Int
-        let scale: Double
-        let bytes: [UInt8]
-
-        init(_ texture: SKTexture) {
-            let image = texture.cgImage()
-            width = image.width
-            height = image.height
-            scale = Double(width) / Double(texture.size().width)
-            var bytes = [UInt8](repeating: 0, count: width * height * 4)
-            let context = CGContext(
-                data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
-                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            )!
-            context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
-            self.bytes = bytes
-        }
-
-        /// The pixel at column [x], row [y] from the bottom.
-        func pixel(_ x: Int, _ y: Int) -> (r: Int, g: Int, b: Int) {
-            let i = ((height - 1 - y) * width + x) * 4
-            return (Int(bytes[i]), Int(bytes[i + 1]), Int(bytes[i + 2]))
-        }
-    }
-
-    private func render() -> Image { Image(view.texture(from: scene)!) }
+    private func render() -> RenderedImage { RenderedImage(view.texture(from: scene)!) }
 
     /// The 2D map `p ↦ Rᵀ · (p.x, p.y, 0)` takes a child's point to, as `[[a, b], [c, d]]`, rows
     /// first.
@@ -298,7 +239,7 @@ final class SKTransformNodeParityTests: XCTestCase {
     /// or black where it shows nothing. A pixel also passes if the model matches it half a pixel
     /// away, where an edge or a texel boundary passes through it.
     private func assertProjected(
-        _ image: Image, _ map: [[Double]], offset: CGPoint = .zero, file: StaticString = #filePath, line: UInt = #line
+        _ image: RenderedImage, _ map: [[Double]], offset: CGPoint = .zero, file: StaticString = #filePath, line: UInt = #line
     ) {
         let det = map[0][0] * map[1][1] - map[0][1] * map[1][0]
         func expected(_ x: Double, _ y: Double) -> (r: Int, g: Int) {
@@ -421,7 +362,7 @@ final class SKTransformNodeParityTests: XCTestCase {
         (outerNode.xRotation, outerNode.yRotation, outerNode.zRotation) = outer
         let innerNode = SKTransformNode()
         (innerNode.xRotation, innerNode.yRotation, innerNode.zRotation) = inner
-        let sprite = SKSpriteNode(texture: gradient(), size: CGSize(width: 160, height: 160))
+        let sprite = SKSpriteNode(texture: gradientTexture(), size: CGSize(width: 160, height: 160))
         innerNode.addChild(sprite)
         if let between {
             between.addChild(innerNode)

@@ -6,7 +6,11 @@ import XCTest
 /// `strength` meters per second squared (150 points per second squared) divided by the distance
 /// from the field node in meters, never less than `minimumRadius` (in points), raised to `falloff`.
 /// A drag field (PARITY_GAP_PLAN.md P7) is a force that grows with the square of the speed.
-final class SKFieldParityTests: XCTestCase {
+final class SKFieldParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 400 }
+    override func makeScene(size: CGSize) -> SKScene? { Recorder(size: size) }
+    private var recorder: Recorder { scene as! Recorder }
+
     /// Records, after each frame's physics, the tracked body's x velocity and a reference body's
     /// y velocity.
     final class Recorder: SKScene {
@@ -18,33 +22,9 @@ final class SKFieldParityTests: XCTestCase {
         }
     }
 
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: Recorder!
-
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = Recorder(size: view.bounds.size)
-        view.presentScene(scene)
         runFrames(0.2)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
-    private func runFrames(_ seconds: Double) {
-        let done = expectation(description: "frames")
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { done.fulfill() }
-        wait(for: [done], timeout: seconds + 2)
     }
 
     /// Runs a free body [distance] points to the right of [field] for a few frames, next to a
@@ -74,16 +54,16 @@ final class SKFieldParityTests: XCTestCase {
         body.affectedByGravity = affectedByGravity
         let reference = freeBody(at: CGPoint(x: -500, y: 200))
         reference.fieldBitMask = 0
-        scene.samples = []
-        scene.body = body
-        scene.reference = reference
+        recorder.samples = []
+        recorder.body = body
+        recorder.reference = reference
         runFrames(0.1)
-        scene.body = nil
-        scene.reference = nil
+        recorder.body = nil
+        recorder.reference = nil
         body.node?.removeFromParent()
         reference.node?.removeFromParent()
         field.removeFromParent()
-        return scene.samples
+        return recorder.samples
     }
 
     /// The x acceleration (points/s²) [field] gives a body [distance] points to its right — its

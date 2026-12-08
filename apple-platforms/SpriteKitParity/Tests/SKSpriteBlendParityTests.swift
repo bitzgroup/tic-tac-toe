@@ -8,29 +8,7 @@ import XCTest
 ///
 /// Apple composites premultiplied colors: with S a sprite's premultiplied color and D what's
 /// beneath it, each blend mode is one fixed-function blend of S and D (see `blend`).
-final class SKSpriteBlendParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
+final class SKSpriteBlendParityTests: SKViewParityTestCase {
     /// A premultiplied pixel, each channel 0–255.
     private struct Pixel: CustomStringConvertible {
         let r, g, b, a: Double

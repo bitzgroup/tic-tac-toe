@@ -26,10 +26,8 @@ final class SKViewFrameRateParityTests: XCTestCase {
     /// that differ (a sweep of all fifty), so they aren't asserted here.
     func testTheViewRunsAtTheNearestWholeFractionOfTheDisplayRate() throws {
         guard UIScreen.main.maximumFramesPerSecond == 60 else { throw XCTSkip("needs a 60 Hz display") }
-        let view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        let window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
+        let host = ParityWindow(side: 200)
+        let view = host.view
         let scene = TimingScene(size: view.bounds.size)
         view.presentScene(scene)
 
@@ -52,6 +50,6 @@ final class SKViewFrameRateParityTests: XCTestCase {
             wait(for: [measured], timeout: 4)
             XCTAssertEqual(Double(scene.updates) / 2, Double(rate), accuracy: rate == 1 ? 0.5 : 1.5, "preferredFramesPerSecond \(fps)")
         }
-        window.isHidden = true
+        host.close()
     }
 }

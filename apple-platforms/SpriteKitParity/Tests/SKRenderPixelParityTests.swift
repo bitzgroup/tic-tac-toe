@@ -4,28 +4,8 @@ import XCTest
 /// Records what Apple actually draws for `SKView.ignoresSiblingOrder` (draw order) and
 /// `SKSpriteNode.centerRect` (9-slice stretching), which bitzgroup/SpriteKit mirrors. Each test
 /// renders a node with `SKView.texture(from:)` and reads pixels back.
-final class SKRenderPixelParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
+final class SKRenderPixelParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 100 }
 
     private enum Color: Equatable { case red, green, blue, other }
 
