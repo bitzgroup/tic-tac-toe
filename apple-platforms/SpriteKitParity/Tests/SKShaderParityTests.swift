@@ -6,30 +6,12 @@ import XCTest
 /// `SKDefaultShading()`, `u_path_length`, `v_path_distance`), custom uniforms and attributes, and shaders on
 /// sprites, shapes and emitters. Each test renders a black 200×200 scene with
 /// `SKView.texture(from:)` and reads premultiplied RGBA (0–255) back.
-final class SKShaderParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
+final class SKShaderParityTests: SKViewParityTestCase {
     private let center = CGPoint(x: 100, y: 100)
 
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
         scene.backgroundColor = .black
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
     }
 
     // MARK: - Helpers

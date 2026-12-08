@@ -4,29 +4,7 @@ import XCTest
 /// Records how Apple tints an `SKLabelNode` with `color`/`colorBlendFactor` and what its
 /// `blendMode` does, which bitzgroup/SpriteKit mirrors. Each test renders a node with
 /// `SKView.texture(from:)` and reads back its pixels (premultiplied RGBA, 0–255).
-final class SKLabelColorParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
+final class SKLabelColorParityTests: SKViewParityTestCase {
     private struct Pixel: Equatable, CustomStringConvertible {
         let r, g, b, a: Int
         init(_ r: Int, _ g: Int, _ b: Int, _ a: Int) { (self.r, self.g, self.b, self.a) = (r, g, b, a) }

@@ -3,24 +3,10 @@ import XCTest
 
 /// Records how Apple's `SKView.isPaused` and `SKScene.isPaused` interact — the behavior
 /// bitzgroup/SpriteKit's `SKView.isPaused` mirrors. Backgrounding is covered by the UI tests.
-final class SKViewPauseParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
+final class SKViewPauseParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 400 }
+    override func makeScene(size: CGSize) -> SKScene? { nil }
 
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        super.tearDown()
-    }
 
     func testPausingTheViewPausesThePresentedSceneAndUnpausingUnpausesIt() {
         let scene = SKScene(size: view.bounds.size)

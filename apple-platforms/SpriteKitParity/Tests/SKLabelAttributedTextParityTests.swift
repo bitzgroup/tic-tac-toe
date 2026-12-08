@@ -82,11 +82,9 @@ final class SKLabelAttributedTextParityTests: XCTestCase {
     // MARK: - Colors
 
     private func opaqueColors(_ node: SKLabelNode) -> Set<[UInt8]> {
-        let view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        let window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        defer { window.isHidden = true }
+        let host = ParityWindow(side: 200)
+        defer { host.close() }
+        let view = host.view
         let scene = SKScene(size: view.bounds.size)
         view.presentScene(scene)
         scene.addChild(node)

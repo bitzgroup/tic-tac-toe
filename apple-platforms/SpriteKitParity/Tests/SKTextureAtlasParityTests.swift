@@ -88,11 +88,9 @@ final class SKTextureAtlasParityTests: XCTestCase {
     /// Stretched far past its pixel size, an atlas texture keeps hard, clean edges like a
     /// standalone texture: nothing bleeds in from its neighbors in the atlas.
     func testAStretchedAtlasTextureDoesNotBleed() {
-        let view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        let window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        defer { window.isHidden = true }
+        let host = ParityWindow(side: 200)
+        defer { host.close() }
+        let view = host.view
         let scene = SKScene(size: view.bounds.size)
         view.presentScene(scene)
         for name in ["red", "blue"] {

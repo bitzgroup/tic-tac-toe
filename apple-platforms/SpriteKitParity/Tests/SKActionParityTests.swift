@@ -4,28 +4,8 @@ import XCTest
 /// Records what Apple's `SKAction`s leave a node at once they finish — the behavior
 /// bitzgroup/SpriteKit's action factories mirror. Actions run in a presented scene; each test waits
 /// for the action's completion block, so mostly end states are recorded, not per-frame curves.
-final class SKActionParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
+final class SKActionParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 400 }
 
     /// Runs `action` on `node` (added to the scene if it has no parent) and waits for it to finish.
     private func run(_ action: SKAction, on node: SKNode) {
@@ -36,11 +16,6 @@ final class SKActionParityTests: XCTestCase {
     }
 
     /// Lets the scene render frames for `seconds`.
-    private func waitFrames(_ seconds: TimeInterval) {
-        let done = expectation(description: "frames")
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { done.fulfill() }
-        wait(for: [done], timeout: seconds + 2)
-    }
 
     // MARK: scale(by:) is multiplicative
 
@@ -78,11 +53,11 @@ final class SKActionParityTests: XCTestCase {
         node.zRotation = 0.1
         scene.addChild(node)
         node.run(SKAction.rotate(toAngle: 6, duration: 1))
-        waitFrames(0.5)
+        runFrames(0.5)
         // Halfway between 0.1 and 6 — not near 0, where the shortest arc would be.
         XCTAssertGreaterThan(node.zRotation, 1)
         XCTAssertLessThan(node.zRotation, 5)
-        waitFrames(0.7)
+        runFrames(0.7)
         XCTAssertEqual(node.zRotation, 6, accuracy: 0.001)
     }
 
@@ -91,11 +66,11 @@ final class SKActionParityTests: XCTestCase {
         node.zRotation = 0.1
         scene.addChild(node)
         node.run(SKAction.rotate(toAngle: 6, duration: 1, shortestUnitArc: true))
-        waitFrames(0.5)
+        runFrames(0.5)
         // Between 6 and 6.38 (= 0.1 + 2π): the short way, expressed relative to the target.
         XCTAssertGreaterThan(node.zRotation, 6)
         XCTAssertLessThan(node.zRotation, 6.4)
-        waitFrames(0.7)
+        runFrames(0.7)
         XCTAssertEqual(node.zRotation, 6, accuracy: 0.001)
     }
 
@@ -221,7 +196,7 @@ final class SKActionParityTests: XCTestCase {
         node.speed = 0
         scene.addChild(node)
         node.run(SKAction.moveBy(x: 5, y: 0, duration: 0.05))
-        waitFrames(0.3)
+        runFrames(0.3)
         XCTAssertEqual(node.position, .zero)
         XCTAssertTrue(node.hasActions())
     }

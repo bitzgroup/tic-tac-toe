@@ -6,11 +6,7 @@ import XCTest
 /// alpha, blend mode and shader; and how a scene, an effect node too, does the same across its size,
 /// its image starting from its background and drawn over it. Also records the accumulated frame that image covers. Each test renders a black 200×200 scene with
 /// `SKView.texture(from:)` and reads premultiplied RGBA (0–255) back.
-final class SKEffectNodeParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
+final class SKEffectNodeParityTests: SKViewParityTestCase {
     private let center = CGPoint(x: 100, y: 100)
 
     /// Inside only the red square, where the squares overlap, inside only the green square, and outside both.
@@ -18,21 +14,7 @@ final class SKEffectNodeParityTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
         scene.backgroundColor = .black
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
     }
 
     // MARK: - Helpers

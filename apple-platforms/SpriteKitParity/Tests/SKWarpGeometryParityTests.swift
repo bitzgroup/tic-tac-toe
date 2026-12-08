@@ -21,29 +21,11 @@ import XCTest
 ///   its source positions are interpolated across its two triangles, not bilinearly.
 /// - Each smaller cell is drawn as two triangles split along the diagonal from its bottom-left to
 ///   its top-right corner, mapping destination positions to texture positions linearly.
-final class SKWarpGeometryParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
+final class SKWarpGeometryParityTests: SKViewParityTestCase {
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: CGSize(width: 200, height: 200))
         scene.scaleMode = .fill
         scene.backgroundColor = .black
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
     }
 
     // MARK: - Grids
@@ -242,24 +224,9 @@ final class SKWarpGeometryParityTests: XCTestCase {
     }
 
     /// 256×256: red = column, green = row from the bottom.
-    private func gradient() -> SKTexture {
-        var bytes = [UInt8](repeating: 0, count: 256 * 256 * 4)
-        for y in 0..<256 {
-            for x in 0..<256 {
-                let i = (y * 256 + x) * 4
-                bytes[i] = UInt8(x)
-                bytes[i + 1] = UInt8(y)
-                bytes[i + 3] = 255
-            }
-        }
-        let texture = SKTexture(data: Data(bytes), size: CGSize(width: 256, height: 256))
-        texture.filteringMode = .nearest
-        return texture
-    }
-
     /// A 160×160 gradient sprite centered in the scene, its frame from (20, 20) to (180, 180).
     private func sprite(_ warp: SKWarpGeometry?, levels: Int? = nil) -> SKSpriteNode {
-        let node = SKSpriteNode(texture: gradient(), size: CGSize(width: 160, height: 160))
+        let node = SKSpriteNode(texture: gradientTexture(), size: CGSize(width: 160, height: 160))
         node.position = CGPoint(x: 100, y: 100)
         node.warpGeometry = warp
         if let levels { node.subdivisionLevels = levels }
@@ -267,36 +234,10 @@ final class SKWarpGeometryParityTests: XCTestCase {
     }
 
     /// A rendered scene's pixels: red, green, alpha, 0–255.
-    private struct Image {
-        let width, height: Int
-        let scale: Double
-        let bytes: [UInt8]
-
-        init(_ texture: SKTexture) {
-            let image = texture.cgImage()
-            width = image.width
-            height = image.height
-            scale = Double(width) / Double(texture.size().width)
-            var bytes = [UInt8](repeating: 0, count: width * height * 4)
-            let context = CGContext(
-                data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
-                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            )!
-            context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
-            self.bytes = bytes
-        }
-
-        /// The pixel at column [x], row [y] from the bottom.
-        func pixel(_ x: Int, _ y: Int) -> (r: Int, g: Int) {
-            let i = ((height - 1 - y) * width + x) * 4
-            return (Int(bytes[i]), Int(bytes[i + 1]))
-        }
-    }
-
-    private func render(_ build: () -> Void) -> Image {
+    private func render(_ build: () -> Void) -> RenderedImage {
         scene.removeAllChildren()
         build()
-        return Image(view.texture(from: scene)!)
+        return RenderedImage(view.texture(from: scene)!)
     }
 
     /// Checks every fourth pixel of [image] against [warp] drawn over [frame], in scene points:
@@ -304,14 +245,14 @@ final class SKWarpGeometryParityTests: XCTestCase {
     /// also passes if the model matches it half a pixel away, where an edge or a texel boundary
     /// passes through it.
     private func assertWarped(
-        _ image: Image, _ warp: Warp, over frame: CGRect, file: StaticString = #filePath, line: UInt = #line
+        _ image: RenderedImage, _ warp: Warp, over frame: CGRect, file: StaticString = #filePath, line: UInt = #line
     ) {
         let misses = mismatches(image, warp, over: frame)
         XCTAssertTrue(misses.isEmpty, "\(misses.count) pixels differ: \(misses.prefix(5))", file: file, line: line)
     }
 
     /// The pixels [assertWarped] finds differ.
-    private func mismatches(_ image: Image, _ warp: Warp, over frame: CGRect) -> [String] {
+    private func mismatches(_ image: RenderedImage, _ warp: Warp, over frame: CGRect) -> [String] {
         func expected(_ x: Double, _ y: Double) -> (r: Int, g: Int) {
             let unit = SIMD2((x - frame.minX) / frame.width, (y - frame.minY) / frame.height)
             guard let uv = warp.sample(unit) else { return (0, 0) }
@@ -474,7 +415,7 @@ final class SKWarpGeometryParityTests: XCTestCase {
         expected: @escaping (TimeInterval) -> (dest: [SIMD2<Float>], source: [SIMD2<Float>]?)
     ) {
         if node.parent == nil { scene.addChild(node) }
-        settle()
+        runFrames(0.1)
         var misses: [String] = []
         var samples = 0
         let check = SKAction.customAction(withDuration: duration) { node, elapsed in
@@ -500,12 +441,6 @@ final class SKWarpGeometryParityTests: XCTestCase {
 
     /// Lets the view draw a few frames, so that an action's first frame doesn't take in the time the
     /// view sat idle.
-    private func settle() {
-        let done = expectation(description: "settled")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { done.fulfill() }
-        wait(for: [done], timeout: 2)
-    }
-
     private func mix(_ a: [SIMD2<Float>], _ b: [SIMD2<Float>], _ t: Double) -> [SIMD2<Float>] {
         zip(a, b).map { $0 + ($1 - $0) * Float(min(1, max(0, t))) }
     }
@@ -537,7 +472,7 @@ final class SKWarpGeometryParityTests: XCTestCase {
         action.timingMode = .easeIn
         let node = sprite(start)
         scene.addChild(node)
-        settle()
+        runFrames(0.1)
         let done = expectation(description: "half way")
         node.run(SKAction.group([action, SKAction.sequence([SKAction.wait(forDuration: 0.25), SKAction.run { done.fulfill() }])]))
         wait(for: [done], timeout: 3)
@@ -642,7 +577,7 @@ final class SKWarpGeometryParityTests: XCTestCase {
             let grouped = expectation(description: "grouped")
             node.run(SKAction.sequence([action])) { grouped.fulfill() }
             wait(for: [grouped], timeout: 3)
-            settle()
+            runFrames(0.1)
             XCTAssertFalse(completed)
             XCTAssertFalse(node.hasActions())
             XCTAssertEqual(dests(node.warpGeometry as! SKWarpGeometryGrid), dests(target))
