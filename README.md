@@ -40,10 +40,10 @@ SpriteKit + GameplayKit and their Kotlin/Android ports.
 ## Status
 
 Both apps are feature-complete and verified playable start-to-finish at all three difficulties,
-on simulators/emulators and physical devices. The latest release, `v0.5.0`, builds the Android app
-against the `0.5.0` releases of [SpriteKit](https://github.com/bitzgroup/SpriteKit/releases/tag/0.5.0),
-[GameplayKit](https://github.com/bitzgroup/GameplayKit/releases/tag/0.5.0) and
-[GKSKBridge](https://github.com/bitzgroup/GKSKBridge/releases/tag/0.5.0). Since then, this repo has mainly served
+on simulators/emulators and physical devices. The latest release, `v0.6.0`, builds the Android app
+against the `0.6.0` releases of [SpriteKit](https://github.com/bitzgroup/SpriteKit/releases/tag/0.6.0),
+[GameplayKit](https://github.com/bitzgroup/GameplayKit/releases/tag/0.6.0) and
+[GKSKBridge](https://github.com/bitzgroup/GKSKBridge/releases/tag/0.6.0). Since then, this repo has mainly served
 as the parity harness for the three Android libraries: it records Apple's real SpriteKit/GameplayKit
 behavior as parity probes (`apple-platforms/`'s `SpriteKitParity`/`GameplayKitParity` schemes) and
 checks the Android ports against them. See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full plan

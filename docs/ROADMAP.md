@@ -1104,6 +1104,11 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       `reverbBlend` and their actions), and plays `playSoundFileNamed` clips through a shared
       `SoundPool`. Checked on an Android emulator: clip lengths are read, music stops on pausing,
       presenting another scene and backgrounding, and resumes after.
+- [x] This work shipped as the `0.6.0` releases of all three libraries: `bitzgroup/SpriteKit`'s
+      lighting, warping, `SKTransformNode` and scene audio engine, with `bitzgroup/GameplayKit` and
+      `bitzgroup/GKSKBridge` (unchanged since `0.5.0`) numbered to match. This repo was released
+      alongside as `v0.6.0`, with its submodules pinned to the three `0.6.0` tags; both apps report
+      version `0.6.0`.
 
 ## Explicitly out of scope
 

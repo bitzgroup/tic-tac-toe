@@ -40,7 +40,10 @@ schemes recording Apple's real behavior on iOS/tvOS) is complete too, and drove 
 releases; the probes then drove the libraries' P1 parity work, released as `bitzgroup/SpriteKit`/
 `GameplayKit` `0.4.0`, and their P2/P3 parity work, which closed every gap the libraries' parity
 plans hadn't recorded as out of scope, released as `0.5.0` of all three libraries alongside this
-repo's own `v0.5.0` (its submodules pinned to those `0.5.0` tags). See `docs/ROADMAP.md`
+repo's own `v0.5.0`; the probes then drove `bitzgroup/SpriteKit`'s ports of subsystems it had
+recorded as out of scope (lighting, warping, `SKTransformNode`, the scene audio engine), released
+as `0.6.0` of all three libraries alongside this repo's own `v0.6.0` (its submodules pinned to
+those `0.6.0` tags). See `docs/ROADMAP.md`
 Phase 1 for a real OSS/Apple discrepancy the iOS-first implementation order caught, fixed upstream
 in `bitzgroup/GameplayKit` itself; Phase 2 for two more (`bitzgroup/GKSKBridge`'s
 `GKScene.entities`, `bitzgroup/SpriteKit`'s missing `SKScene.view`/`SKViewState` transition
