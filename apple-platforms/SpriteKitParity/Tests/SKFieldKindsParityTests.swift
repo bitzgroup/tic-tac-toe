@@ -7,6 +7,13 @@ import XCTest
 /// newtons, and a body accelerates by it divided by its mass. Distances `d` below are in meters
 /// from the field node, never less than `minimumRadius`.
 final class SKFieldKindsParityTests: SKPhysicsParityTestCase {
+    /// Lets the newly presented scene settle first: its first frames can come late, and a body
+    /// added before then has its first physics step stretched over the wait.
+    override func setUp() {
+        super.setUp()
+        runFrames(0.2)
+    }
+
     /// The acceleration (points/s²) a body of [radius] at [at] gets from [field] at (200, 200)
     /// over its first frames, read against a reference body falling at −9.8 m/s², so the number
     /// of physics steps doesn't matter.
@@ -18,16 +25,32 @@ final class SKFieldKindsParityTests: SKPhysicsParityTestCase {
         velocity: CGVector = .zero,
         parent: SKNode? = nil
     ) -> CGVector {
+        accelerations(of: field, at: at, radii: [radius], charge: charge, velocity: velocity, parent: parent)[0]
+    }
+
+    /// [acceleration] for bodies of each of [radii], all at [at] in the same run (they don't
+    /// collide), so they go through the same physics steps.
+    private func accelerations(
+        of field: SKFieldNode,
+        at: CGPoint = CGPoint(x: 300, y: 200),
+        radii: [CGFloat],
+        charge: CGFloat = 0,
+        velocity: CGVector = .zero,
+        parent: SKNode? = nil
+    ) -> [CGVector] {
         world.gravity = CGVector(dx: 0, dy: -9.8)
         if parent == nil { field.position = CGPoint(x: 200, y: 200) }
         (parent ?? scene).addChild(field)
-        let body = SKPhysicsBody(circleOfRadius: radius)
-        body.linearDamping = 0
-        body.collisionBitMask = 0
-        body.charge = charge
-        body.affectedByGravity = false
-        let node = add("body", body, at: at)
-        body.velocity = velocity
+        let bodies = radii.map { radius in
+            let body = SKPhysicsBody(circleOfRadius: radius)
+            body.linearDamping = 0
+            body.collisionBitMask = 0
+            body.charge = charge
+            body.affectedByGravity = false
+            return body
+        }
+        let nodes = bodies.map { add("body", $0, at: at) }
+        bodies.forEach { $0.velocity = velocity }
         let reference = SKPhysicsBody(circleOfRadius: 2)
         reference.fieldBitMask = 0
         reference.collisionBitMask = 0
@@ -35,8 +58,8 @@ final class SKFieldKindsParityTests: SKPhysicsParityTestCase {
         let referenceNode = add("reference", reference, at: CGPoint(x: -900, y: 0))
         runFrames(1.0 / 20)
         let k = -1470 / reference.velocity.dy
-        let result = CGVector(dx: (body.velocity.dx - velocity.dx) * k, dy: (body.velocity.dy - velocity.dy) * k)
-        node.removeFromParent()
+        let result = bodies.map { CGVector(dx: ($0.velocity.dx - velocity.dx) * k, dy: ($0.velocity.dy - velocity.dy) * k) }
+        nodes.forEach { $0.removeFromParent() }
         referenceNode.removeFromParent()
         field.removeFromParent()
         runFrames(0.05)
@@ -142,16 +165,20 @@ final class SKFieldKindsParityTests: SKPhysicsParityTestCase {
         XCTAssertEqual(heavy.dx * 4, light.dx, accuracy: 0.05 * abs(light.dx))
         XCTAssertEqual(heavy.dy * 4, light.dy, accuracy: 0.05 * abs(light.dy) + 0.05)
 
-        func turbulence(radius: CGFloat = 10, speed: CGFloat) -> CGVector {
-            acceleration(of: weak(.turbulenceField(withSmoothness: 0.5, animationSpeed: 0), 0.01), radius: radius, velocity: CGVector(dx: 0, dy: speed))
+        func turbulence(speed: CGFloat) -> CGVector {
+            acceleration(of: weak(.turbulenceField(withSmoothness: 0.5, animationSpeed: 0), 0.01), velocity: CGVector(dx: 0, dy: speed))
         }
         assertVector(turbulence(speed: 0), 0, 0, accuracy: 0)
         let slow = turbulence(speed: 75)
         let fast = turbulence(speed: 150)
         XCTAssertGreaterThan(hypot(fast.dx, fast.dy), 0.5)
         XCTAssertEqual(hypot(fast.dx, fast.dy) / hypot(slow.dx, slow.dy), 4, accuracy: 0.3)
-        let heavyFast = turbulence(radius: 20, speed: 150)
-        assertVector(heavyFast, fast.dx, fast.dy, accuracy: 0.01)
+        // Bodies in the same run, as one moving through the noise samples it where it has got to.
+        let together = accelerations(
+            of: weak(.turbulenceField(withSmoothness: 0.5, animationSpeed: 0), 0.01), radii: [10, 20], velocity: CGVector(dx: 0, dy: 150)
+        )
+        XCTAssertGreaterThan(hypot(together[0].dx, together[0].dy), 0.5)
+        assertVector(together[1], together[0].dx, together[0].dy, accuracy: 0.01)
     }
 
     /// A linear field's vector turns with the field node's rotation in the scene, its parents'
