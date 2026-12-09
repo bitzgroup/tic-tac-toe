@@ -6,29 +6,7 @@ import XCTest
 /// bitzgroup/SpriteKit mirrors (PARITY_GAP_PLAN.md T3). Each test draws a sprite, renders it with
 /// `SKView.texture(from:)` and reads back its pixels (premultiplied RGBA, 0–255), measuring sizes
 /// in pixels so the screen's scale doesn't matter.
-final class SKTextureDataParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
-    override func setUp() {
-        super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
+final class SKTextureDataParityTests: SKViewParityTestCase {
     /// The screen's pixels per point.
     private var scale: CGFloat {
         let probe = SKSpriteNode(color: .white, size: CGSize(width: 10, height: 10))

@@ -28,11 +28,9 @@ final class SKViewDebugOverlayParityTests: XCTestCase {
 
     /// Presents a fresh scene in a fresh 320×240-point view, lets it run, and reads the view back.
     private func capture(background: UIColor = .darkGray, _ configure: (SKView, SKScene) -> Void) -> Capture {
-        let view = SKView(frame: CGRect(origin: .zero, size: Self.viewSize))
-        let window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        defer { window.isHidden = true }
+        let host = ParityWindow(size: Self.viewSize)
+        defer { host.close() }
+        let view = host.view
         let scene = SKScene(size: Self.viewSize)
         scene.backgroundColor = background
         scene.physicsWorld.gravity = .zero

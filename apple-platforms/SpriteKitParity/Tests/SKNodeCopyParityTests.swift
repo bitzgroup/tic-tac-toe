@@ -105,11 +105,9 @@ final class SKNodeCopyParityTests: XCTestCase {
     /// Running actions are copied under their keys, as new actions that start over: a node copied
     /// halfway through a move moves the whole distance again from where it was copied.
     func testRunningActionsAreCopiedAndStartOver() {
-        let view = SKView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-        let window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        defer { window.isHidden = true }
+        let host = ParityWindow(side: 100)
+        defer { host.close() }
+        let view = host.view
         let scene = SKScene(size: view.bounds.size)
         view.presentScene(scene)
         let mover = SKNode()

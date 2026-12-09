@@ -152,11 +152,9 @@ final class SKTileMapParityTests: XCTestCase {
     }
 
     func testColorIsStoredButNotDrawnWhileBlendModeIs() {
-        let view = SKView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-        let window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        defer { window.isHidden = true }
+        let host = ParityWindow(side: 100)
+        defer { host.close() }
+        let view = host.view
         let scene = SKScene(size: view.bounds.size)
         view.presentScene(scene)
 

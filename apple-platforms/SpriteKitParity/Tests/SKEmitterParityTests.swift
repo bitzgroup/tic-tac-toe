@@ -6,34 +6,12 @@ import XCTest
 /// bitzgroup/SpriteKit (PARITY_GAP_PLAN.md E1) mirrors them. Each test emits one still particle
 /// (two for the draw-order tests), fast-forwards it with `advanceSimulationTime(_:)`, renders the
 /// scene with `SKView.texture(from:)` and reads the lit pixels back.
-final class SKEmitterParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
+final class SKEmitterParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 100 }
 
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
         scene.backgroundColor = .black
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
-    private func runFrames(_ seconds: Double) {
-        let done = expectation(description: "frames")
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { done.fulfill() }
-        wait(for: [done], timeout: seconds + 2)
     }
 
     // MARK: - Reading pixels

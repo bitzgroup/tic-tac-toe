@@ -5,10 +5,7 @@ import XCTest
 /// pixel, by the coverage its mask node draws. Each test renders the scene, a blue background
 /// with a red 60×60 square cropped at its center, with `SKView.texture(from:)` and reads the
 /// red channel back (premultiplied, 0–255): 255 where the square shows, 0 where it's cropped.
-final class SKCropNodeParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
+final class SKCropNodeParityTests: SKViewParityTestCase {
     private var crop: SKCropNode!
     private var content: SKSpriteNode!
 
@@ -16,13 +13,7 @@ final class SKCropNodeParityTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
         scene.backgroundColor = .blue
-        view.presentScene(scene)
         crop = SKCropNode()
         crop.position = center
         content = red()
@@ -31,10 +22,6 @@ final class SKCropNodeParityTests: XCTestCase {
     }
 
     override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
         crop = nil
         content = nil
         super.tearDown()

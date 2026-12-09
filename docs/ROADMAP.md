@@ -1037,6 +1037,78 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
       and `bitzgroup/GKSKBridge`'s, being empty, is removed. This repo was released alongside as
       `v0.5.0`, numbered to match, with its submodules pinned to the three `0.5.0` tags; both apps
       report version `0.5.0`.
+- [x] `bitzgroup/SpriteKit` adds `SKLightNode`, which its parity plan had left out of scope. The new
+      `SKLightNodeParityTests` (18 tests, on iOS and tvOS simulators) record Apple's 2D lighting
+      model by reading lit sprites' pixels back:
+      - the light sits a quarter of the scene's smaller side above it;
+      - diffuse, ambient and a white specular term make up the light, all but the ambient
+        attenuated by `falloff`;
+      - shadows are hard and follow the caster's alpha, and `shadowedBitMask` has no effect;
+      - `generatingNormalMap` encodes normals Apple's way, with a default contrast of 12.
+
+      The port implements this model, along with `normalTexture`, the lighting bit masks and the
+      normal-texture actions. Its deviations are listed in its `docs/API_COMPATIBILITY.md`, under
+      "Lighting". Checked on an Android emulator by redrawing the probes' cases and reading the
+      pixels back: 6614 of 6616 checks matched within the probes' tolerances. The two misses are a
+      flat normal texture coming out one step away from no normal texture, where Apple's values are
+      identical.
+- [x] `bitzgroup/SpriteKit` adds `SKWarpGeometry`, which its parity plan had left out of scope.
+      The new `SKWarpGeometryParityTests` (27 tests, on iOS and tvOS simulators) record Apple's
+      warping by reading warped sprites' pixels back:
+      - a grid's positions are in the unit square of the node's frame, whatever its anchor point;
+      - each cell is drawn as a bilinear mesh, cut in halves up to `subdivisionLevels` times until
+        it bends less than 1.5 scene points, with no smoothing across cells;
+      - a warped sprite's frame and hit testing follow its destination positions, but an effect
+        node's frames ignore its warp;
+      - `warp(to:duration:)` and `animate(withWarps:times:restore:)` interpolate from the node's
+        grid as captured at start, and a warp action run on its own never calls its completion.
+
+      The port implements this model, along with the warp actions. Its deviations are listed in
+      its `docs/API_COMPATIBILITY.md`, under "Warping": it does call that completion, and
+      `centerRect` doesn't apply to a warped sprite. Checked on an Android emulator by redrawing
+      the probes' cases and reading the pixels back: all 65001 checks matched.
+- [x] `bitzgroup/SpriteKit` adds `SKTransformNode`, which its parity plan had left out of scope.
+      The new `SKTransformNodeParityTests` (25 tests, on iOS and tvOS simulators) record Apple's 3D
+      transform node by reading projected sprites' pixels back and converting points:
+      - the rotation is `Rz(z) · Ry(y) · Rx(x)` from the three angles, and children are projected
+        orthographically through its transpose, so `zRotation` alone turns them clockwise;
+      - the rotate actions turn a separate, hidden 2D rotation without changing `zRotation`;
+      - nested transform nodes compose in 3D, through any nodes in between;
+      - Apple's matrix differs from the transposed rotation in one entry, computed from the
+        quaternion as `2w(x − y)` instead of `2(xz − wy)`, which stretches some nested rotations
+        and keeps converting a point into the subtree from undoing converting it out.
+
+      The port implements this model, Apple's matrix entry included, giving `SKNode` an internal
+      2D rotation that actions, constraints, physics and inverse kinematics turn. It's described in
+      its `docs/API_COMPATIBILITY.md`, under "3D transforms". Checked on an Android emulator by
+      redrawing 13 of the probes' cases and reading the pixels back: all 32500 checks matched.
+- [x] A refactoring pass found that `bitzgroup/SpriteKit`'s `moveToParent` and point conversions
+      went wrong around nested transform nodes. Two more `SKTransformNodeParityTests` (27 tests in
+      all) record that:
+      - converting a point from one transform node's subtree into another's keeps its `z` in
+        between;
+      - `move(toParent:)` puts a node where `convert` would, through nested transform nodes and
+        across subtrees.
+
+      The port now carries such points and positions in 3D through both chains, as Apple does.
+- [x] `SKAudioEngineParityTests` (6 tests) record how Apple's SpriteKit audio behaves around a
+      scene's `audioEngine`, on iOS/tvOS simulators:
+      - `mainMixerNode.outputVolume` scales the scene's audio linearly, one engine per scene;
+      - pausing the view or the scene, or presenting another scene, stops the scene's engine, and
+        running it again resumes its audio;
+      - a removed `SKAudioNode` falls silent and plays again when added back;
+      - `stereoPan`/`changeReverb` move their values without changing what's heard;
+      - a waiting `playSoundFileNamed` lasts the clip's length from the moment it's made.
+
+      `bitzgroup/SpriteKit` now mirrors all of it (`SKScene.audioEngine`, `SKAudioNode.stereoPan`/
+      `reverbBlend` and their actions), and plays `playSoundFileNamed` clips through a shared
+      `SoundPool`. Checked on an Android emulator: clip lengths are read, music stops on pausing,
+      presenting another scene and backgrounding, and resumes after.
+- [x] This work shipped as the `0.6.0` releases of all three libraries: `bitzgroup/SpriteKit`'s
+      lighting, warping, `SKTransformNode` and scene audio engine, with `bitzgroup/GameplayKit` and
+      `bitzgroup/GKSKBridge` (unchanged since `0.5.0`) numbered to match. This repo was released
+      alongside as `v0.6.0`, with its submodules pinned to the three `0.6.0` tags; both apps report
+      version `0.6.0`.
 
 ## Explicitly out of scope
 

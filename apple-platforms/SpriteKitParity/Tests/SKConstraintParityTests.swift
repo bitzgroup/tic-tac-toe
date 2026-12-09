@@ -8,34 +8,12 @@ import XCTest
 ///
 /// The last tests record where Apple's results don't follow that model (PARITY_GAP_PLAN.md C3),
 /// which the port doesn't mirror.
-final class SKConstraintParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
+final class SKConstraintParityTests: SKViewParityTestCase {
+    override class var viewSide: CGFloat { 400 }
 
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
-        view.presentScene(scene)
-        runFrames()
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
-    }
-
-    private func runFrames(_ seconds: Double = 0.2) {
-        let done = expectation(description: "frames")
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { done.fulfill() }
-        wait(for: [done], timeout: seconds + 2)
+        runFrames(0.2)
     }
 
     /// Constrains a fresh node at the origin of a parent placed at (100, 0) — so parent and
@@ -51,7 +29,7 @@ final class SKConstraintParityTests: XCTestCase {
         parent.addChild(child)
         configure(parent, child)
         child.constraints = [constraint]
-        runFrames()
+        runFrames(0.2)
         return child
     }
 

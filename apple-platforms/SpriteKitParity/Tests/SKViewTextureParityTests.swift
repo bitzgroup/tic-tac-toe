@@ -4,28 +4,10 @@ import XCTest
 /// Records what Apple's `SKView.texture(from:)` and `texture(from:crop:)` render, which
 /// bitzgroup/SpriteKit mirrors (PARITY_GAP_PLAN.md V6), and the parentless-node frames they
 /// depend on. Each test reads back the texture's pixels (premultiplied RGBA, 0–255).
-final class SKViewTextureParityTests: XCTestCase {
-    private var window: UIWindow!
-    private var view: SKView!
-    private var scene: SKScene!
-
+final class SKViewTextureParityTests: SKViewParityTestCase {
     override func setUp() {
         super.setUp()
-        view = SKView(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
-        window = UIWindow(frame: view.frame)
-        window.addSubview(view)
-        window.isHidden = false
-        scene = SKScene(size: view.bounds.size)
         scene.backgroundColor = UIColor(white: 1.0 / 3, alpha: 1)
-        view.presentScene(scene)
-    }
-
-    override func tearDown() {
-        window.isHidden = true
-        window = nil
-        view = nil
-        scene = nil
-        super.tearDown()
     }
 
     private enum Color: Equatable { case red, blue, gray, clear, other }
