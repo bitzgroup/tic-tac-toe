@@ -1091,6 +1091,19 @@ there. The game itself stays iOS-only; a tvOS/Android TV version of the game wou
         across subtrees.
 
       The port now carries such points and positions in 3D through both chains, as Apple does.
+- [x] `SKAudioEngineParityTests` (6 tests) record how Apple's SpriteKit audio behaves around a
+      scene's `audioEngine`, on iOS/tvOS simulators:
+      - `mainMixerNode.outputVolume` scales the scene's audio linearly, one engine per scene;
+      - pausing the view or the scene, or presenting another scene, stops the scene's engine, and
+        running it again resumes its audio;
+      - a removed `SKAudioNode` falls silent and plays again when added back;
+      - `stereoPan`/`changeReverb` move their values without changing what's heard;
+      - a waiting `playSoundFileNamed` lasts the clip's length from the moment it's made.
+
+      `bitzgroup/SpriteKit` now mirrors all of it (`SKScene.audioEngine`, `SKAudioNode.stereoPan`/
+      `reverbBlend` and their actions), and plays `playSoundFileNamed` clips through a shared
+      `SoundPool`. Checked on an Android emulator: clip lengths are read, music stops on pausing,
+      presenting another scene and backgrounding, and resumes after.
 
 ## Explicitly out of scope
 
